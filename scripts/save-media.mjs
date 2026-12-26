@@ -17,7 +17,8 @@ const jobs = []
 const photos = [...new Set(data.match(/[0-9a-f]{6}_[0-9a-f]{32}~mv2[A-Za-z0-9_]*\.(?:jpe?g|png|webp|gif)/gi) || [])]
 for (const id of photos) {
   const name = localName(id)
-  jobs.push({ folder: 'media', name, url: `${MEDIA}${id}/v1/fit/w_1600,h_1600,q_85/${name}`, type: 'image/' })
+  // Resized copy first; if Wix refuses to resize it, take the original file.
+  jobs.push({ folder: 'media', name, url: `${MEDIA}${id}/v1/fit/w_1600,h_1600,q_85/${name}`, alt: `${MEDIA}${id}`, type: 'image/' })
 }
 jobs.push({
   folder: 'media', name: 'stemy-logo.png', type: 'image/',
@@ -31,16 +32,23 @@ const failed = []
 for (const job of jobs) {
   const dest = new URL(job.name, out(job.folder))
   if (await exists(dest)) { skipped++; continue }
-  try {
-    const res = await fetch(job.url, { redirect: 'follow', headers: { 'user-agent': 'Mozilla/5.0 (site migration)' } })
-    const type = res.headers.get('content-type') || ''
-    if (!res.ok || !type.startsWith(job.type)) throw new Error(`${res.status} ${type}`)
-    await writeFile(dest, Buffer.from(await res.arrayBuffer()))
-    saved++
-    console.log('saved', job.folder + '/' + job.name)
-  } catch (err) {
-    failed.push(`${job.name}: ${err.message}`)
+  let error = ''
+  for (const url of [job.url, job.alt].filter(Boolean)) {
+    try {
+      const res = await fetch(url, { redirect: 'follow', headers: { 'user-agent': 'Mozilla/5.0 (site migration)' } })
+      const type = res.headers.get('content-type') || ''
+      if (!res.ok || !type.startsWith(job.type)) throw new Error(`${res.status} ${type}`)
+      await writeFile(dest, Buffer.from(await res.arrayBuffer()))
+      error = ''
+      break
+    } catch (err) {
+      error = err.message
+    }
   }
+  if (error) failed.push(`${job.name}: ${error}`)
+  else { saved++; console.log('saved', job.folder + '/' + job.name) }
 }
 console.log(`\n${saved} saved, ${skipped} already saved, ${failed.length} failed`)
-if (failed.length) { console.log(failed.join('\n')); process.exitCode = 1 }
+// Keep what was saved even if a few files failed; those keep loading from Wix for now.
+if (failed.length) console.log('Not saved (still loads from Wix):\n' + failed.join('\n'))
+if (!saved && !skipped) process.exitCode = 1
