@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEMY | Student-run STEM nonprofit | Louisville, KY</title>
+  <meta name="description" content="STEMY is an entirely student-run 501(c)(3) nonprofit in Louisville, KY, breaking gender, racial, and socioeconomic barriers through student-driven STEM education." />
+  <meta name="theme-color" content="#64b743" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+/* =====================================================================
+   STEMY · Ink edition
+   Hand-inked comic world: paper, ink, halftone, hatching, one green accent.
+   ===================================================================== */
+:root {
+  --ink: #111; --paper: #f3efe4; --paper-2: #e6dfcc; --white: #fffdf8;
+  --green: #64b743; --green-d: #3f8a26; --blue: #3ba9f1; --yellow: #f5c518;
+  --nav: 76px; --b: 3px solid var(--ink); --shadow: 6px 6px 0 var(--ink);
+  --tone: radial-gradient(var(--ink) 1.1px, transparent 1.6px);
+  --hatch: repeating-linear-gradient(45deg, var(--ink) 0 1.5px, transparent 1.5px 8px);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 Lato, system-ui, sans-serif; }
+body::before { content: ''; position: fixed; inset: 0; background-image: var(--tone); background-size: 11px 11px; opacity: .045; pointer-events: none; z-index: 0; }
+main { position: relative; z-index: 1; padding-top: var(--nav); }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: Lato, sans-serif; font-weight: 900; line-height: 1.02; margin: 0 0 .4em; letter-spacing: -.01em; }
+p { margin: 0 0 1em; }
+ul, ol { margin: 0; }
+.wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+.narrow { max-width: 800px; }
+.center { text-align: center; margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--ink); color: #fff; padding: 8px 12px; }
+.skip:focus { left: 8px; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+#boot { position: fixed; inset: 0; display: grid; place-items: center; font: 900 22px Lato; background: var(--paper); z-index: 200; }
+
+/* ---------- type ---------- */
+.tag { display: inline-block; font: 800 12px/1 Raleway, sans-serif; letter-spacing: .2em; text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 8px 10px 7px; margin: 0 0 18px; }
+.tag--green { background: var(--green); color: var(--ink); outline: 3px solid var(--ink); }
+.shout { font-size: clamp(46px, 7.6vw, 112px); line-height: .92; color: var(--white); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; text-shadow: 6px 6px 0 var(--ink); letter-spacing: -.015em; }
+.shout--green { color: var(--green); }
+.h2 { font-size: clamp(34px, 4.6vw, 60px); }
+.h2 em, .shout em { font-style: normal; }
+.lead em { font-style: normal; }
+.h2 em, .lead em { background: linear-gradient(transparent 58%, var(--green) 58% 92%, transparent 92%); padding: 0 .08em; }
+.lead { font-size: clamp(19px, 1.9vw, 23px); line-height: 1.5; font-weight: 700; }
+.w { display: inline-block; }
+.w > span { display: inline-block; }
+
+/* ---------- comic parts ---------- */
+.panel { position: relative; background: var(--white); border: var(--b); box-shadow: var(--shadow); }
+.narr { background: var(--white); border: var(--b); box-shadow: var(--shadow); padding: 16px 20px; font-weight: 700; }
+.narr p:last-child { margin: 0; }
+.bubble { position: relative; background: var(--white); border: var(--b); border-radius: 28px; padding: 16px 20px; box-shadow: 5px 5px 0 var(--ink); }
+.bubble::before, .bubble::after { content: ''; position: absolute; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.bubble::before { left: 34px; bottom: -24px; width: 34px; height: 24px; background: var(--ink); }
+.bubble::after { left: 37px; bottom: -17px; width: 25px; height: 17px; background: var(--white); }
+.bubble--up::before { bottom: auto; top: -24px; clip-path: polygon(0 100%, 100% 100%, 0 0); }
+.bubble--up::after { bottom: auto; top: -17px; clip-path: polygon(0 100%, 100% 100%, 0 0); }
+
+/* Real photos, inked: grayscale + halftone; colour floods back on hover. */
+.ink-photo { position: relative; overflow: hidden; background: var(--paper-2); border: var(--b); }
+.ink-photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.35) brightness(1.06); transition: filter .5s, transform .6s; }
+.ink-photo::after { content: ''; position: absolute; inset: 0; background-image: var(--tone); background-size: 5px 5px; mix-blend-mode: multiply; opacity: .32; pointer-events: none; transition: opacity .5s; }
+.ink-photo--duo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: var(--accent, var(--green)); mix-blend-mode: multiply; pointer-events: none; transition: opacity .5s; }
+a:hover .ink-photo img, .ink-photo:hover img { filter: none; transform: scale(1.03); }
+a:hover .ink-photo::after, .ink-photo:hover::after, a:hover .ink-photo::before, .ink-photo:hover::before { opacity: 0; }
+
+.btn { display: inline-flex; align-items: center; gap: 10px; font: 900 15px/1 Lato, sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: var(--ink); background: var(--green); border: var(--b); box-shadow: 4px 4px 0 var(--ink); padding: 14px 20px; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.btn--paper { background: var(--white); }
+.btn--ink { background: var(--ink); color: var(--white); }
+.btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+.btns--center { justify-content: center; }
+
+/* ---------- nav ---------- */
+.nav { position: fixed; top: 0; left: 0; right: 0; height: var(--nav); z-index: 50; background: var(--paper); border-bottom: var(--b); transition: box-shadow .3s; }
+.nav.is-scrolled { box-shadow: 0 6px 0 rgba(17,17,17,.12); }
+.nav__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(1320px, 100% - 32px); margin: auto; }
+.nav__logo { display: inline-block; cursor: pointer; transition: transform .2s; }
+.nav__logo:hover, .nav__logo:focus-visible { transform: rotate(-3deg) scale(1.05); }
+.nav__logo img { height: 40px; width: auto; display: block; }
+.nav__list { list-style: none; display: flex; gap: 2px; padding: 0; }
+.nav__item { position: relative; }
+.nav__item > a { display: block; padding: 9px 11px 8px; font: 800 12.5px/1 Raleway, sans-serif; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; border: 3px solid transparent; transition: background .15s; }
+.nav__item > a:hover { border-color: var(--ink); background: var(--white); }
+.nav__item.is-active > a { background: var(--green); border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+.nav__sub { position: absolute; top: calc(100% + 8px); left: 0; min-width: 220px; list-style: none; padding: 8px; background: var(--white); border: var(--b); box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translateY(10px) rotate(-1.5deg); transition: .2s; }
+.nav__item:hover .nav__sub, .nav__item:focus-within .nav__sub { opacity: 1; visibility: visible; transform: none; }
+.nav__sub a { display: block; padding: 9px 10px; font: 700 15px/1.2 Lato, sans-serif; text-decoration: none; }
+.nav__sub a:hover, .nav__sub a.active { background: var(--ink); color: var(--white); }
+.nav__toggle { display: none; }
+@media (max-width: 1080px) {
+  .nav__toggle { display: block; position: relative; width: 50px; height: 44px; border: var(--b); background: var(--green); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; }
+  .nav__toggle span:not(.sr) { position: absolute; left: 11px; right: 11px; height: 3px; background: var(--ink); transition: .25s; }
+  .nav__toggle span:nth-child(1) { top: 11px; } .nav__toggle span:nth-child(2) { top: 18px; } .nav__toggle span:nth-child(3) { top: 25px; }
+  .is-open .nav__toggle span:nth-child(1) { top: 18px; transform: rotate(45deg); }
+  .is-open .nav__toggle span:nth-child(2) { opacity: 0; }
+  .is-open .nav__toggle span:nth-child(3) { top: 18px; transform: rotate(-45deg); }
+  #site-nav { position: fixed; inset: var(--nav) 0 0 0; background: var(--green); clip-path: circle(0% at 100% 0); transition: clip-path .6s cubic-bezier(.7,0,.2,1); overflow: auto; padding: 24px; }
+  #site-nav::before { content: ''; position: fixed; inset: 0; background: var(--hatch); opacity: .08; pointer-events: none; }
+  .is-open #site-nav { clip-path: circle(150% at 100% 0); }
+  .nav__list { flex-direction: column; gap: 10px; }
+  .nav__item > a { font: 900 32px/1.05 Lato, sans-serif; letter-spacing: -.01em; text-transform: none; padding: 4px 0; border: 0; }
+  .nav__item > a:hover { background: none; }
+  .nav__item.is-active > a { background: none; box-shadow: none; color: var(--white); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
+  .nav__sub { position: static; opacity: 1; visibility: visible; transform: none; border: 0; box-shadow: none; background: none; padding: 6px 0 4px; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+  .nav__sub a { border: 2px solid var(--ink); background: var(--white); font-size: 14px; padding: 6px 10px; }
+}
+
+/* page-change ink flood */
+.wipe { position: fixed; inset: 0; z-index: 60; background: var(--green); pointer-events: none; clip-path: circle(0% at 50% 50%); }
+
+/* ---------- sections ---------- */
+.section { position: relative; padding: clamp(70px, 9vw, 124px) 0; }
+.section--ink { background: var(--ink); color: var(--white); background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 13px), repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 2px, transparent 2px 41px); }
+.section--green { background: var(--green); border-block: var(--b); }
+.section--green::before, .section--paper2::before { content: ''; position: absolute; inset: 0; background: var(--hatch); opacity: .07; pointer-events: none; }
+.section--paper2 { background: var(--paper-2); border-block: var(--b); }
+.section > .wrap { position: relative; }
+.sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 44px; }
+.sec-head .h2 { margin: 0; }
+.sec-head p { max-width: 460px; margin: 0; font-weight: 700; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.split--top { align-items: start; }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+
+/* ---------- page cover (hero) ---------- */
+.cover { position: relative; overflow: hidden; border-bottom: var(--b); padding: clamp(56px, 8vw, 110px) 0 clamp(64px, 8vw, 110px); }
+.cover__lines { position: absolute; width: 1600px; height: 1600px; left: calc(var(--cx, 72%) - 800px); top: calc(50% - 800px); pointer-events: none; opacity: .9; }
+.cover__inner { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+.cover--plain .cover__inner { grid-template-columns: 1fr; max-width: 960px; }
+.cover__title { margin: 0 0 28px; }
+.cover__intro { max-width: 560px; transform: rotate(-.6deg); font-size: clamp(17px, 1.6vw, 20px); }
+.cover__art { position: relative; transform: rotate(2deg); }
+.cover__art .ink-photo { aspect-ratio: 4 / 4.4; box-shadow: 10px 10px 0 var(--ink); }
+.cover__art .tag { position: absolute; z-index: 2; left: -14px; bottom: 18px; margin: 0; transform: rotate(-4deg); }
+@media (max-width: 860px) { .cover__inner { grid-template-columns: 1fr; } .cover__art { max-width: 420px; } }
+
+/* ---------- the home film ---------- */
+.film { position: relative; height: calc(100vh - var(--nav)); height: calc(100svh - var(--nav)); overflow: hidden; border-bottom: var(--b); background: var(--paper); }
+.film__scene { position: absolute; inset: 0; visibility: hidden; }
+.film__scene svg { width: 100%; height: 100%; display: block; }
+.film__s1 { visibility: visible; background: var(--paper); }
+.film__s2 { background: var(--green); }
+.film__s3 { background: #0f0f0f; }
+.film__s4, .film__s5 { background: var(--paper); }
+.film__flood { position: absolute; inset: 0; background: var(--green); clip-path: circle(0% at 50% 62%); pointer-events: none; }
+.film__hud { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.film__count { position: absolute; top: 18px; right: 18px; font: 800 13px/1 Raleway, sans-serif; letter-spacing: .18em; background: var(--ink); color: var(--paper); padding: 8px 10px; }
+.film__title { position: absolute; top: 18px; left: 18px; font: 800 12px/1 Raleway, sans-serif; letter-spacing: .18em; text-transform: uppercase; background: var(--white); border: var(--b); padding: 7px 9px; box-shadow: 3px 3px 0 var(--ink); }
+.film__cue { position: absolute; left: 50%; top: 20px; transform: translateX(-50%); font: 800 12px/1 Raleway, sans-serif; letter-spacing: .3em; text-transform: uppercase; }
+.film__cue::after { content: ''; display: block; width: 3px; height: 28px; margin: 8px auto 0; background: var(--ink); animation: drip 1.4s ease-in-out infinite; transform-origin: top; }
+@keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+.film__cap { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); width: max-content; max-width: min(640px, 88%); text-align: center; background: var(--white); border: var(--b); box-shadow: 5px 5px 0 var(--ink); padding: 12px 18px; font: 700 clamp(15px, 1.5vw, 19px)/1.35 Lato, sans-serif; margin: 0; transition: opacity .3s; }
+.film__cap strong { font-weight: 900; text-transform: uppercase; letter-spacing: .04em; }
+.film__cap.swap { animation: pop .35s ease; }
+@keyframes pop { from { transform: translateX(-50%) scale(.92) rotate(-1.5deg); opacity: .2; } }
+.film__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(17,17,17,.15); }
+.film__bar i { position: absolute; inset: 0; background: var(--green); transform-origin: left; transform: scaleX(0); }
+.film__stats { position: absolute; left: 6%; top: 50%; transform: translateY(-50%); display: grid; gap: 18px; pointer-events: none; }
+.film__stat { visibility: hidden; background: var(--white); border: var(--b); box-shadow: 6px 6px 0 var(--ink); padding: 10px 18px 12px; }
+.film__stat:nth-child(2) { margin-left: 40px; }
+.film__stat:nth-child(3) { margin-left: 12px; }
+.film__stat strong { display: block; font: 900 clamp(34px, 5vw, 64px)/1 Lato, sans-serif; color: var(--green); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
+.film__stat span { font: 800 12px/1 Raleway, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+.film__cta { position: absolute; left: 50%; top: 7%; transform: translateX(-50%); text-align: center; visibility: hidden; width: max-content; max-width: 92%; }
+.film__cta h1 { margin: 0; font-size: clamp(34px, 5.4vw, 78px); }
+.film__cta .btns { justify-content: center; margin-top: 16px; pointer-events: auto; }
+.film .clickable { cursor: pointer; pointer-events: auto; }
+@media (max-width: 700px) {
+  .film__stats { left: 50%; top: 9%; transform: translateX(-50%); gap: 8px; }
+  .film__stat, .film__stat:nth-child(2), .film__stat:nth-child(3) { margin-left: 0; padding: 6px 12px 8px; }
+  .film__title { display: none; }
+}
+
+/* ---------- home: mission ---------- */
+.mission__text { font: 900 clamp(32px, 4.6vw, 62px)/1.08 Lato, sans-serif; letter-spacing: -.015em; margin: 0; }
+.mission__text span.b { color: var(--green-d); }
+.mission__art { transform: rotate(-2deg); }
+.mission__art .ink-photo { aspect-ratio: 1; box-shadow: 10px 10px 0 var(--ink); }
+
+/* ---------- home: story strip (horizontal) ---------- */
+.strip { position: relative; overflow: hidden; padding: 56px 0 48px; min-height: calc(100vh - var(--nav)); display: flex; flex-direction: column; justify-content: center; }
+.strip__head { margin-bottom: 30px; }
+.strip__head .h2 { color: var(--white); }
+.strip__track { display: flex; gap: 34px; padding: 10px max(24px, (100vw - 1200px) / 2) 20px; width: max-content; }
+.strip__panel { flex: 0 0 min(400px, 78vw); display: flex; flex-direction: column; background: var(--white); color: var(--ink); border: var(--b); box-shadow: 8px 8px 0 var(--green); }
+.strip__panel:nth-child(odd) { transform: rotate(-1deg); }
+.strip__panel:nth-child(even) { transform: rotate(1deg); }
+.strip__panel .ink-photo { border: 0; border-bottom: var(--b); aspect-ratio: 16 / 10; }
+.strip__body { padding: 18px 22px 22px; }
+.strip__num { float: right; font: 800 12px Raleway, sans-serif; letter-spacing: .2em; }
+.strip__year { font: 900 40px/1 Lato, sans-serif; color: var(--green); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; margin: 0 0 8px; }
+.strip__body h3 { font-size: 24px; }
+.strip__body p { font-size: 15.5px; margin: 0; }
+.strip__panel--cta { justify-content: center; align-items: flex-start; padding: 32px; background: var(--green); }
+.strip__panel--cta h3 { font-size: 38px; }
+.strip__progress { height: 6px; background: rgba(255,255,255,.15); margin-top: 26px; position: relative; }
+.strip__progress i { position: absolute; inset: 0; background: var(--green); transform-origin: left; transform: scaleX(0); }
+@media (max-width: 899px) { .strip__track { flex-direction: column; width: auto; padding-inline: 24px; } .strip__panel { flex-basis: auto; } .strip__progress { display: none; } }
+
+/* ---------- program covers ---------- */
+.covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 36px 30px; list-style: none; padding: 0; }
+.issue { display: flex; flex-direction: column; height: 100%; text-decoration: none; background: var(--white); border: var(--b); box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s; }
+.covers > li:nth-child(odd) .issue { transform: rotate(-1deg); }
+.covers > li:nth-child(even) .issue { transform: rotate(1deg); }
+.covers > li .issue:hover { transform: translate(-4px, -4px); box-shadow: 10px 10px 0 var(--ink); }
+.issue__top { display: flex; justify-content: space-between; gap: 8px; background: var(--accent); color: var(--on, var(--ink)); border-bottom: var(--b); padding: 9px 12px 8px; font: 800 11.5px/1 Raleway, sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+.issue .ink-photo { border: 0; border-bottom: var(--b); aspect-ratio: 4 / 3; }
+.issue__body { padding: 16px 18px 20px; display: flex; flex-direction: column; flex: 1; }
+.issue h3 { font-size: 27px; margin-bottom: 8px; }
+.issue p { font-size: 15.5px; flex: 1; }
+.issue__more { font: 900 13px/1 Lato, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+
+/* ---------- event frame ---------- */
+.event__frame { display: block; position: relative; margin: 0 auto; width: min(1280px, 100% - 32px); border: var(--b); box-shadow: 10px 10px 0 var(--ink); text-decoration: none; overflow: hidden; }
+.event__frame img { width: 100%; aspect-ratio: 1600 / 653; object-fit: cover; }
+.event__cap { position: absolute; left: 22px; bottom: 22px; max-width: 520px; }
+.event__cap strong { display: block; font: 900 30px/1 Lato, sans-serif; margin-bottom: 6px; }
+@media (max-width: 700px) { .event__cap { position: static; margin: -3px; border-left: 0; border-right: 0; box-shadow: none; } }
+
+/* ---------- join band ---------- */
+.joinband { text-align: center; }
+.joinband .bubble { display: inline-block; max-width: 680px; padding: 26px 34px; font-size: clamp(17px, 1.6vw, 20px); font-weight: 700; margin: 26px auto 0; }
+.joinband .bubble::before, .joinband .bubble::after { left: 50%; }
+
+/* ---------- about: timeline ---------- */
+.tl { position: relative; max-width: 1000px; margin: auto; }
+.tl__line { position: absolute; left: 50%; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: rgba(17,17,17,.12); }
+.tl__line i { position: absolute; inset: 0; background: var(--ink); transform-origin: top; }
+.tl__item { position: relative; width: calc(50% - 46px); margin-bottom: 44px; }
+.tl__item.is-right { margin-left: auto; }
+.tl__item::after { content: ''; position: absolute; top: 26px; width: 26px; height: 26px; background: var(--green); border: var(--b); transform: rotate(45deg); right: -62px; }
+.tl__item.is-right::after { right: auto; left: -62px; }
+.tl__year { font: 900 34px/1 Lato, sans-serif; color: var(--green); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; margin-bottom: 8px; }
+.tl__item .panel { padding: 22px 24px; }
+.tl__item:nth-child(odd) .panel { transform: rotate(-.8deg); }
+.tl__item:nth-child(even) .panel { transform: rotate(.8deg); }
+.tl__item h3 { font-size: 26px; }
+.tl__item p:last-child { margin: 0; }
+@media (max-width: 760px) { .tl__line { left: 14px; } .tl__item, .tl__item.is-right { width: auto; margin-left: 48px; } .tl__item::after, .tl__item.is-right::after { left: -48px; right: auto; width: 20px; height: 20px; } }
+
+/* ---------- members ---------- */
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 46px 30px; list-style: none; padding: 0; }
+.card-p { position: relative; background: var(--white); border: var(--b); box-shadow: var(--shadow); padding: 10px 10px 16px; transition: rotate .25s, translate .25s; height: 100%; }
+.people > li:nth-child(3n+1) .card-p { rotate: -1.2deg; }
+.people > li:nth-child(3n+2) .card-p { rotate: .8deg; }
+.card-p:hover { rotate: 0deg !important; translate: -3px -3px; }
+.card-p .ink-photo { aspect-ratio: 1; }
+.card-p__role { position: absolute; z-index: 2; top: -15px; right: 10px; margin: 0; }
+.card-p h3 { font-size: 21px; margin: 14px 4px 4px; }
+.card-p__school { font: 800 11px/1.3 Raleway, sans-serif; letter-spacing: .14em; text-transform: uppercase; margin: 0 4px 16px; color: #444; }
+.card-p .bubble { font-size: 14.5px; line-height: 1.45; padding: 12px 14px; margin: 26px 2px 0; box-shadow: 3px 3px 0 var(--ink); }
+.people--lead { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.join__art { transform: rotate(-2deg); }
+.join__art .ink-photo { aspect-ratio: 1; box-shadow: 10px 10px 0 var(--ink); }
+.stamp { display: flex; gap: 16px; align-items: center; margin: 26px 0 6px; }
+.stamp b { flex: none; display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; border: 4px solid var(--ink); background: var(--yellow); font: 900 15px/1 Lato, sans-serif; letter-spacing: .06em; text-transform: uppercase; transform: rotate(-12deg); box-shadow: 4px 4px 0 var(--ink); }
+.stamp strong { display: block; font-size: 19px; }
+
+/* ---------- sponsors ---------- */
+.orgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 26px; list-style: none; padding: 0; }
+.orgs li { background: var(--white); border: var(--b); box-shadow: var(--shadow); padding: 30px 20px; text-align: center; font: 900 22px/1.15 Lato, sans-serif; }
+.orgs li:nth-child(odd) { rotate: -1.5deg; } .orgs li:nth-child(3n) { rotate: 1.2deg; background: var(--green); }
+.names { columns: 4 210px; column-gap: 32px; list-style: none; padding: 0; margin-top: 28px; }
+.names li { break-inside: avoid; padding: 7px 0; border-bottom: 2px dotted rgba(17,17,17,.35); font-weight: 700; }
+
+/* ---------- program detail ---------- */
+.prose p { font-size: 18px; }
+.prose .lead { font-size: clamp(20px, 2vw, 25px); }
+.prose .narr { margin-top: 30px; transform: rotate(-.6deg); }
+.wt { position: relative; margin-top: 46px; }
+.wt__bar { position: absolute; left: 0; right: 0; top: 13px; height: 8px; background: rgba(17,17,17,.12); border: 2px solid var(--ink); }
+.wt__bar i { position: absolute; inset: 0; background: var(--accent); transform-origin: left; }
+.wt__stops { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 20px; list-style: none; padding: 0; }
+.wt__stop { padding-top: 46px; position: relative; }
+.wt__stop::before { content: ''; position: absolute; top: 2px; left: 16px; width: 26px; height: 26px; background: var(--accent); border: var(--b); transform: rotate(45deg); }
+.wt__stop > div { padding: 14px 16px; }
+.wt__date { font: 800 12px Raleway, sans-serif; letter-spacing: .18em; text-transform: uppercase; display: block; }
+.wt__stop strong { display: block; font: 900 21px/1.15 Lato, sans-serif; margin: 6px 0 4px; }
+.editions { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; list-style: none; padding: 0; }
+.editions a { display: flex; flex-direction: column; justify-content: space-between; min-height: 190px; padding: 18px; text-decoration: none; background: var(--accent); color: var(--on, var(--ink)); border: var(--b); box-shadow: var(--shadow); font: 900 26px/1 Lato, sans-serif; transition: transform .2s, box-shadow .2s; }
+.editions li:nth-child(odd) a { rotate: -1.5deg; }
+.editions a:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
+.editions span { font: 800 12px Raleway, sans-serif; letter-spacing: .2em; background: var(--white); color: var(--ink); border: 2px solid var(--ink); padding: 6px 8px; align-self: flex-start; }
+.gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.gallery figure { margin: 0; grid-column: span 3; }
+.gallery figure:nth-child(3n+1) { grid-column: span 4; } .gallery figure:nth-child(3n+2) { grid-column: span 2; }
+.gallery figure:only-child { grid-column: span 6; }
+.gallery .ink-photo { height: 100%; min-height: 240px; }
+@media (max-width: 700px) { .gallery figure, .gallery figure:nth-child(n) { grid-column: span 6; } }
+.next { background: var(--ink); color: var(--white); border-top: var(--b); }
+.next__link { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 46px 0; text-decoration: none; }
+.next__link span { font: 800 13px Raleway, sans-serif; letter-spacing: .24em; text-transform: uppercase; }
+.next__link strong { font: 900 clamp(34px, 6vw, 80px)/1 Lato, sans-serif; color: var(--accent); -webkit-text-stroke: 2px var(--white); paint-order: stroke fill; transition: transform .25s; }
+.next__link:hover strong { transform: translateX(-12px); }
+
+/* ---------- events / sepSTEMber / donate ---------- */
+.feature { display: grid; grid-template-columns: 1.3fr 1fr; text-decoration: none; background: var(--white); border: var(--b); box-shadow: 10px 10px 0 var(--ink); transition: transform .25s, box-shadow .25s; }
+.feature:hover { transform: translate(-4px, -4px); box-shadow: 14px 14px 0 var(--ink); }
+.feature .ink-photo { border: 0; border-right: var(--b); min-height: 300px; }
+.feature__body { padding: clamp(22px, 3vw, 40px); }
+.feature h3 { font-size: clamp(34px, 4vw, 52px); }
+@media (max-width: 760px) { .feature { grid-template-columns: 1fr; } .feature .ink-photo { border-right: 0; border-bottom: var(--b); } }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; }
+.step { padding: 26px; }
+.step:nth-child(2) { rotate: 1deg; } .step:nth-child(odd) { rotate: -1deg; }
+.step span { display: block; font: 900 74px/1 Lato, sans-serif; color: var(--green); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; text-shadow: 4px 4px 0 var(--ink); margin-bottom: 12px; }
+.step h3 { font-size: 26px; }
+.uses { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; list-style: none; padding: 0; }
+.uses li { background: var(--white); border: var(--b); box-shadow: var(--shadow); }
+.uses li:nth-child(odd) { rotate: -.8deg; }
+.uses a { display: block; background: var(--accent); color: var(--on, var(--ink)); border-bottom: var(--b); padding: 12px 18px; font: 900 22px Lato, sans-serif; text-decoration: none; }
+.uses p { padding: 16px 18px 18px; margin: 0; }
+
+/* ---------- contact ---------- */
+.form { display: grid; gap: 18px; padding: clamp(22px, 3vw, 36px); }
+.form label { display: grid; gap: 6px; font: 800 12px Raleway, sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+.form input, .form textarea { font: 400 17px Lato, sans-serif; padding: 13px 14px; border: var(--b); background: var(--paper); color: var(--ink); border-radius: 0; transition: box-shadow .15s; }
+.form input:focus, .form textarea:focus { outline: none; box-shadow: 5px 5px 0 var(--green); background: var(--white); }
+.form .btn { justify-self: start; }
+.form__note { font-weight: 700; margin: 0; }
+.big-link { font: 900 clamp(26px, 3.4vw, 42px)/1.1 Lato, sans-serif; text-decoration: none; background: linear-gradient(transparent 60%, var(--green) 60% 92%, transparent 92%); word-break: break-word; }
+.socials { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin-top: 16px; }
+.socials a { display: inline-block; text-decoration: none; font: 800 12px/1 Raleway, sans-serif; letter-spacing: .16em; text-transform: uppercase; padding: 10px 12px; border: var(--b); background: var(--white); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: transform .15s; }
+.socials a:hover { transform: translate(-2px, -2px) rotate(-2deg); background: var(--green); }
+
+/* ---------- footer ---------- */
+.footer { position: relative; z-index: 1; background: var(--ink); color: var(--white); border-top: var(--b); background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 13px), repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 2px, transparent 2px 41px); }
+.footer__big { font: 900 clamp(54px, 12vw, 180px)/.85 Lato, sans-serif; color: transparent; -webkit-text-stroke: 2px rgba(255,253,248,.85); letter-spacing: -.02em; padding: 70px 0 10px; margin: 0; }
+.footer__big b { color: var(--green); -webkit-text-stroke: 2px var(--white); }
+.footer__grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; padding: 40px 0 50px; }
+.footer__logo { background: var(--white); border: var(--b); padding: 10px 14px; display: inline-block; box-shadow: 5px 5px 0 var(--green); margin-bottom: 18px; }
+.footer__logo img { height: 34px; width: auto; }
+.footer h3 { font: 800 12px Raleway, sans-serif; letter-spacing: .24em; text-transform: uppercase; color: var(--green); margin-bottom: 14px; }
+.footer a { text-decoration: none; }
+.footer a:hover { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 3px; }
+.footer__links { list-style: none; padding: 0; columns: 2; }
+.footer__links li { margin-bottom: 8px; font-weight: 700; }
+.footer .socials a { box-shadow: 3px 3px 0 var(--green); }
+.footer__legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; border-top: 2px solid rgba(255,255,255,.2); padding: 20px 0 28px; font-size: 14px; color: rgba(255,253,248,.7); }
+@media (max-width: 800px) { .footer__grid { grid-template-columns: 1fr; } }
+
+.notfound { text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+  </style>
+</head>
+<body>
+  <!--
+    One-file preview: open this file in any browser (double-click it). No install needed.
+    It loads React, GSAP and a JSX compiler from public CDNs, so it needs an internet connection.
+    The real project (npm run dev) lives in src/; this mirrors it for quick viewing.
+  -->
+  <div id="boot">Inking STEMY…</div>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+
+  <script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useLayoutEffect, useMemo, createContext, useContext } = React
+gsap.registerPlugin(ScrollTrigger)
+const MOTION_OK = '(prefers-reduced-motion: no-preference)'
+const REDUCED = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/* ---------------- tiny hash router (stands in for react-router in this preview) ---------------- */
+const parseLoc = () => {
+  const raw = location.hash.slice(1) || '/'
+  const [p, frag] = raw.split('#')
+  return { pathname: p || '/', hash: frag ? '#' + frag : '' }
+}
+const RouterCtx = createContext(parseLoc())
+function Router({ children }) {
+  const [loc, setLoc] = useState(parseLoc())
+  useEffect(() => {
+    const f = () => setLoc(parseLoc())
+    window.addEventListener('hashchange', f)
+    return () => window.removeEventListener('hashchange', f)
+  }, [])
+  return <RouterCtx.Provider value={loc}>{children}</RouterCtx.Provider>
+}
+const useLocation = () => useContext(RouterCtx)
+const Link = ({ to, children, ...rest }) => <a href={'#' + to} {...rest}>{children}</a>
+function NavLink({ to, end, children }) {
+  const { pathname } = useLocation()
+  const active = end ? pathname === to : pathname.startsWith(to)
+  return <a href={'#' + to} className={active ? 'active' : undefined} aria-current={active ? 'page' : undefined}>{children}</a>
+}
+function useGSAP(fn, { scope, dependencies = [] } = {}) {
+  useLayoutEffect(() => {
+    const ctx = gsap.context(fn, scope)
+    return () => ctx.revert()
+  }, dependencies)
+}
+
+/* ---------------- content ---------------- */
+const MEDIA = 'https://static.wixstatic.com/media/'
+const img = (id, w = 900) => `${MEDIA}${id}/v1/fit/w_${w},h_${w},q_85,enc_auto/${id.split('~')[0]}.jpg`
+const fill = (id, w, h) => `${MEDIA}${id}/v1/fill/w_${w},h_${h},al_c,q_85,enc_auto/${id.split('~')[0]}.jpg`
+const LOGO = `${MEDIA}7eb588_d9b357e17ca64e7baa3ffeb517b4ed64~mv2.png/v1/crop/x_0,y_0,w_2154,h_481/fill/w_464,h_104,al_c,q_90,enc_auto/stemy-logo.png`
+
+const CONTACT = { email: 'info@stemy.org', city: 'Louisville, KY', donateUrl: 'https://gofund.me/5ffbece7' }
+const SOCIAL = [
+  { label: 'Instagram', href: 'https://www.instagram.com/stemylou/' },
+  { label: 'YouTube', href: 'https://www.youtube.com/channel/UCNx-2D5YHz9dNi4pYv-sh8g' },
+  { label: 'Facebook', href: 'https://www.facebook.com/STEMYLou/' },
+  { label: 'X', href: 'https://x.com/stemylou' },
+]
+const NAV = [
+  { to: '/', label: 'Home' },
+  { to: '/about', label: 'About us', children: [{ to: '/about', label: 'Our story' }, { to: '/sponsors', label: 'Sponsors' }] },
+  { to: '/programs', label: 'Programs', children: [
+    { to: '/programs/tech-workshop', label: 'Tech Workshop' }, { to: '/programs/stemechanics', label: 'STEMechanics' },
+    { to: '/programs/math-a-maniacs', label: 'Math-a-Maniacs' }, { to: '/programs/innovation', label: 'Innovation Journal' },
+    { to: '/programs/science-kits', label: 'Science Kits' }, { to: '/programs/funding', label: 'Funding' }, { to: '/programs/outreach', label: 'Outreach' },
+  ] },
+  { to: '/members', label: 'Members' },
+  { to: '/events', label: 'Events', children: [{ to: '/events/sepstember', label: 'sepSTEMber' }] },
+  { to: '/donate', label: 'Donate' },
+  { to: '/contact', label: 'Contact us' },
+]
+const IMAGES = {
+  hero: '7eb588_1bbb720c7b224ed3aea392668968bbdf~mv2.jpg',
+  mission: '066aa6_412516792ceb4ebba2421a5a521b6efc~mv2.png',
+  educate: '7eb588_046971d52b374f5daa86c9f6eaf9c2d2~mv2.jpg',
+  explore: '7eb588_ef1c9257a8d147fcb3dbca8c98a3f282~mv2_d_4032_3024_s_4_2.jpg',
+  empower: '7eb588_501f5d969c9d4f0f82b9c8f9b3fbc23a~mv2.jpg',
+  sepstember: '91dc2b_ede60909984343e092139b3251fc2f0f~mv2.jpg',
+  sepstember2: '91dc2b_1720b53a0c624f37a3eda71a34f731d4~mv2.jpg',
+  about: 'd6f956_b7d62f0c88b24582b17061ae5d240004~mv2.jpg',
+  join: 'd6f956_c09fb794813043ed92e59849f5e79a67~mv2.jpg',
+  team: 'ab7af0_66a5f7ee02f547f8ba9cc1a2be66e60c~mv2.png',
+}
+const STATS = [
+  { value: 2500, suffix: '+', label: 'Students reached' },
+  { value: 150, suffix: '+', label: 'Student volunteers' },
+  { value: 24000, prefix: '$', suffix: '+', label: 'Raised for workshops' },
+]
+const STORY = [
+  { year: '2016', image: IMAGES.about, title: 'A few students, one classroom', text: 'STEMY began as an after-school gathering of a few passionate students eager to help their peers with science fair projects.' },
+  { year: 'The gap', image: IMAGES.explore, title: 'Too many students left out', text: 'Budget restraints meant many schools in our district couldn’t provide quality STEM education, much less extracurricular enrichment. Nationally, less than half of 8th-grade teachers in high-poverty schools have sufficient resources to teach science.' },
+  { year: '501(c)(3)', image: IMAGES.educate, title: 'STEM + Youth = STEMY', text: 'We evolved into STEMY, a nonprofit dedicated to high-quality STEM opportunities for every student in our community, regardless of gender or background.' },
+  { year: 'Today', image: IMAGES.hero, title: '2,500+ students reached', text: 'Through peer-to-peer workshops, a peer-reviewed scientific journal, and science kits, our entirely youth-driven team has directly reached over 2,500 students.' },
+]
+const PROGRAMS = [
+  { slug: 'tech-workshop', name: 'Tech Workshop', kind: 'Workshop', color: '#3ba9f1',
+    tagline: 'CAD, coding, and 3D printing for elementary and middle schoolers.',
+    images: ['ab7af0_8f2eccdca73c437ba15e885215a3e23c~mv2.png', '8a7637_a07bd742e31d4c4cbff9317d04ca733b~mv2.jpg', 'ab7af0_6eb0ba6d269b4a159f22c0e10ad2fe04~mv2.png'],
+    body: [
+      'Tech Workshop is a two-week after-school workshop for elementary and middle schoolers that teaches technology skills such as CAD, coding, and 3D printing. We aim to open doors to STEM careers for underserved students at the schools we visit.',
+      'Lessons have included CAD, coding with Scratch, and 3D printing on a printer we bring to each school. Past workshops have been held at Coral Ridge Elementary and Mill Creek Elementary.',
+      'Students learn to design in Onshape from scratch. We guide them through sketches, extrusions, and assemblies, then take their models from digital design to a physical, printed prototype.',
+    ] },
+  { slug: 'stemechanics', name: 'STEMechanics', kind: 'Workshop', color: '#f39c12',
+    tagline: 'STEMY’s hands-on engineering workshop.',
+    images: ['8735f7_56716014210744b99e545a7d75cd3f49~mv2.jpg', '8735f7_61d2fbc8465240359207ca8f3389f9db~mv2.jpg', '8735f7_7b0c438576304fc9b159cc6c6a17b029~mv2.jpg', '8735f7_ac1db34a187a454e9eccb57ce6ad97e2~mv2.jpg'],
+    body: [
+      'STEMechanics runs after-school workshops at elementary and middle schools where students explore engineering principles through hands-on projects that build creativity, innovation, and collaboration.',
+      'Every workshop is built around the engineering design process, so students leave knowing how engineers actually think and excited to pursue engineering themselves.',
+    ],
+    timeline: [
+      { date: 'Oct 2022', place: 'Atkinson Elementary', theme: 'Rube Goldberg Machines' },
+      { date: 'Mar 2023', place: 'Jeffersontown Elementary', theme: 'Rube Goldberg Machines' },
+      { date: 'Oct 2023', place: 'Trunnell Elementary', theme: 'Planes' },
+      { date: 'Oct 2024', place: 'Wilkerson Elementary', theme: 'Bridges' },
+      { date: 'Dec 2025', place: 'Wilkerson Elementary', theme: 'Ornaments' },
+    ] },
+  { slug: 'math-a-maniacs', name: 'Math-a-Maniacs', kind: 'Workshop', color: '#e84a5f',
+    tagline: 'Fun math that isn’t usually taught in the classroom.',
+    images: ['f4f1eb_0008a409858e4baa84609861cb436727~mv2.jpg', 'dcb7ee_bf82832f38484c2e80cdc651487e9fb5~mv2.png'],
+    body: [
+      'Math-a-Maniacs is a six-week after-school workshop for middle schoolers. Lessons cover fun math topics and their real-world applications, and every session includes an engaging activity to help break the negative mentality around math.',
+      'Past lessons have covered fractals, the golden ratio, statistics, and vectors, at Olmsted South Middle School, the Academy @ Shawnee, Farnsley Middle School, and Johnson Traditional Middle School.',
+      'We also run hands-on library workshops on topics like fractals and chaos theory that blend math with art. No prior knowledge or materials needed, just expect to leave with cool knowledge and cool creations. Math-a-Maniacs also makes math videos on YouTube and TikTok.',
+    ] },
+  { slug: 'innovation', name: 'Innovation Journal', kind: 'Workshop', color: '#8e44ad',
+    tagline: 'A peer-reviewed scientific journal for high school research.',
+    images: ['f4f1eb_563ae9b00d32485dbbcd5695286eb82a~mv2.jpg', 'f4f1eb_3f89bb74ccac4d73b2ed038a095563b3~mv2.png'],
+    body: [
+      'Innovation is a formal scientific journal exclusively showcasing research driven by high schoolers. It gives young researchers the chance to publish in a professional format, alongside feature articles on the latest research trends and tips for student researchers.',
+      'All research articles are written by high school students and peer-reviewed by STEMY team members. Feature articles offer commentary, analysis of scientific trends, and editorials about personal experiences in research.',
+      'Our Peer Mentorship Program pairs experienced student researchers who have presented at ISEF, KYSEF, JSHS, AJAS, and other national conventions with peers new to research, guiding them through every part of the scientific process.',
+    ],
+    links: [
+      { label: '2022 Edition', href: 'https://www.stemy.org/_files/ugd/f4f1eb_687bf9f1d1b644a48a5886d00a47ae57.pdf' },
+      { label: '2021 Edition', href: 'https://www.stemy.org/_files/ugd/f4f1eb_09b9abc90d8d4b7099ab7291b1e64060.pdf' },
+      { label: '2019 Edition', href: 'https://www.stemy.org/_files/ugd/d6f956_d9c17e09f2fc4bac8104336282413bc6.pdf' },
+      { label: '2018 Edition', href: 'https://www.stemy.org/_files/ugd/d6f956_1874909ebf524a4db82ab8fad8c1b484.pdf' },
+    ],
+    note: 'Want to submit research or find a mentor? Email info@stemy.org.' },
+  { slug: 'science-kits', name: 'Science Kits', kind: 'Workshop', color: '#16a085',
+    tagline: 'Cutting-edge science, packed in a box.',
+    images: ['7eb588_7e960c8eb20540a28b526fb4f9d1e970~mv2.jpg', '7eb588_1b2cb93dbb4f451080915d53bde239ea~mv2.jpg', '7eb588_85f1daf5fb4449598454d94d8fc2b475~mv2.jpg', '7eb588_e4b08114740e43ab972b8d5dfb41a609~mv2.jpg'],
+    body: [
+      'STEMY Science Kits let youth experience cutting-edge science and apply it to real-world issues. Each kit includes every material needed plus an illustrated booklet where student characters use STEM as a superpower to solve real problems.',
+      'Our first kits focus on paper microfluidics, an emerging field that uses the properties of paper to create low-cost diagnostic tests for global health.',
+      'Affordability and accessibility come first: we partner with local, underserved schools, and our model is built so that for every kit purchased, one is donated to a student in need. Kits were piloted in workshops at Shelby Elementary.',
+    ],
+    note: 'Interested in kits for your classroom? Email info@stemy.org.' },
+  { slug: 'funding', name: 'Funding', kind: 'Department', color: '#64b743',
+    tagline: 'Keeping every workshop stocked and running.',
+    images: ['8a7637_7282e55b20ca48c4ab51e31693c883ff~mv2.png'],
+    body: [
+      'The Funding team works behind the scenes so every workshop program has the resources it needs at locations across Louisville. We host fundraisers, apply for grants, and network with the community to spread the word about STEMY.',
+      'Our biggest fundraiser of the year is sepSTEMber, held every September, where members compete in teams to raise as much as they can through online donations. In both 2024 and 2025, sepSTEMber beat its goal by hundreds of dollars.',
+    ] },
+  { slug: 'outreach', name: 'Outreach', kind: 'Department', color: '#2c3e50',
+    tagline: 'Spreading the word across Louisville.',
+    images: ['8a7637_df14fac61f1d4b438e73f3d50b3f4f9b~mv2.jpg', '8a7637_0cd39d272aa44a1fb164a021c9b2ea8e~mv2.jpg'],
+    body: [
+      'Outreach maintains STEMY’s social media presence and raises awareness of our mission. The team works with every workshop program to contact schools, design flyers, and share information about what we offer.',
+      'Outreach also leads recruitment for new members, reaching schools and organizations across the Louisville area so every student interested in our work has the chance to apply.',
+    ] },
+]
+const LEADERSHIP = [
+  { name: 'Sriram Achaththekoot', role: 'CEO', photo: 'ab7af0_bc7855abe3da4777912d58c44a3354d0~mv2.jpg', bio: 'Head of Innovation. Likes research and watching Netflix in his free time.' },
+  { name: 'Dhairya Patel', role: 'COO', photo: 'ab7af0_a9acc2b2b39a431384f3b3d7b386cff6~mv2.jpg', bio: 'STEMechanics Program Head. Loves solving Rubik’s Cubes in his free time.' },
+  { name: 'Shlok Jena', role: 'CAO', photo: 'ab7af0_cfa35ee9f06b4f329af77d3e91e1ac76~mv2.png', bio: 'Science Kits Program Head. Loves math, coding, and pickleball.' },
+  { name: 'Santoshi Kumaran', role: 'CFO', photo: 'ab7af0_366fca2fa3104bfe85c8101e1f45416c~mv2.png', bio: 'Funding Head. Loves reading books and playing the piano.' },
+  { name: 'Edward Kim', role: 'CTO', photo: 'ab7af0_4fc31c99ee3d48d69470df8d3b13d802~mv2.png', bio: 'Tech Workshop Program Head. Likes math, coding, and playing the clarinet.' },
+  { name: 'Abigael Liberal', role: 'CMO', photo: 'ab7af0_b04c0f29855e4b60a43d71f7c946e428~mv2.jpg', bio: 'Ballard High School. Involved in theatre and wrestling, and super excited to get youth excited about STEM.' },
+  { name: 'Sahil Tendolkar', role: 'CMO', photo: 'ab7af0_d977a412e8914b4388abc0de8b413b67~mv2.jpg', bio: 'Head of Outreach. Enjoys tennis, exploring the financial world, and meeting new people.' },
+  { name: 'Charles Cao', role: 'CPO', photo: 'ab7af0_be8f18c4010e4bc9a073438a9b850d21~mv2.jpg', bio: 'Head of Math-a-Maniacs. Loves playing pickleball and eating.' },
+]
+const MEMBERS = [
+  { name: 'Aanya', photo: '4c4dc7_0b3f165a7dd6420ea6056e6fe66aea5b~mv2.jpg', school: 'duPont Manual', bio: 'In the MST magnet. Loves singing, watching movies, and spending time with friends and family.' },
+  { name: 'Aryan Goswami', photo: '4c4dc7_1b8f77da70ae4dd3bb8577c09bac95a5~mv2.jpg', school: 'duPont Manual', bio: 'Interested in computer science and builds coding projects outside of school.' },
+  { name: 'Asmita Shanmuganathan', photo: '4c4dc7_58eefa6fca4345f683462899ca106d54~mv2.jpg', school: 'duPont Manual', bio: 'Passionate about radiology and accessible healthcare.' },
+  { name: 'Bhavya', photo: 'a579af_6a5af8e0fbe64a30b6e079287d7260d9~mv2.png', school: '', bio: 'Interested in STEM, specifically biology and medicine.' },
+  { name: 'Alejandro Brown', photo: 'a579af_d48b8bd270304075979098b1a6dd0a18~mv2.jpg', school: 'duPont Manual', bio: 'Builds software applications to help those in need and enjoys any kind of rock music.' },
+  { name: 'Diya', photo: 'a579af_c91a09614b3543bfbff36c87659de6e7~mv2.png', school: 'duPont Manual', bio: 'Enjoys reading, dancing, volunteering in her community, and spending time with friends.' },
+  { name: 'Gabrielle', photo: 'a579af_3d3f0647b0f84d60b85bc3ce08186428~mv2.jpeg', school: '', bio: 'Out and about living life. Loves running, trying new foods, and traveling.' },
+  { name: 'Keerthi Sriram', photo: 'a579af_e01c39f89da34de8bb3bfe43f49036b3~mv2.jpg', school: 'duPont Manual', bio: 'Has a strong passion for science. Outside of school, loves dancing and the arts.' },
+  { name: 'Ketan Horlander', photo: 'a579af_0604684885bf490b801f741dacd1d6bb~mv2.jpg', school: 'duPont Manual', bio: 'Passionate about engineering, playing soccer, and hanging out with friends.' },
+  { name: 'Lucas Tatum', photo: '91dc2b_a92c82218c71461c9343c8191ff20299~mv2.png', school: 'duPont Manual', bio: 'Science is always his favorite class, and he loves making music in his free time.' },
+  { name: 'Lilah', photo: '91dc2b_32f0a7a327ed4d2ba78879d403218aec~mv2.jpeg', school: 'Ballard', bio: 'In the biomedical sciences pathway. Shows goats, rabbits, and poultry in 4-H and helps run her family’s farm.' },
+  { name: 'Rithi Nithin', photo: '91dc2b_658a28d4d98849c09ba4a45d565394cc~mv2.jpg', school: 'duPont Manual', bio: 'Loves playing and watching lacrosse, and reading.' },
+  { name: 'Sasha', photo: '91dc2b_7ab8739c75ba4ff788d9682bf1706fbc~mv2.jpg', school: 'North Oldham', bio: 'Plays trumpet, loves the outdoors, and is part of robotics, engineering, and volunteering clubs.' },
+  { name: 'Shlok Jena', photo: '91dc2b_7530720031b946fc8bad683e7c87499c~mv2.jpg', school: 'duPont Manual', bio: 'In the MST program with a deep passion for mathematics and computer science.' },
+  { name: 'Santoshi Kumaran', photo: '91dc2b_4d0149c2705b45e8a5109a03ac8cb929~mv2.jpg', school: 'duPont Manual', bio: 'Loves piano, martial arts, and reading mysteries, and enjoys helping others.' },
+  { name: 'Shreya', photo: '91dc2b_32dea34c8feb4a3687b642fa66679912~mv2.jpg', school: 'duPont Manual', bio: 'Enjoys spending time with friends, playing tennis, and watching Netflix.' },
+  { name: 'Sivani Babu', photo: '91dc2b_99d7b79b3030488187c6d86e96fed886~mv2.jpg', school: 'duPont Manual', bio: 'Interested in science and policy. Enjoys dancing, reading, and painting.' },
+  { name: 'Sriram', photo: '91dc2b_9dd25f5aaca74d859c6f49628c67ef92~mv2.png', school: 'Class of 2027', bio: 'His favorite subject is math, and he watches Suits in his free time.' },
+  { name: 'Vaughn Ramirez', photo: '91dc2b_888dc65f62124c02a628cab981909bdb~mv2.jpg', school: 'duPont Manual', bio: 'In the MST magnet. A competitive dancer and Eagle Scout who enjoys everything outdoors.' },
+  { name: 'Viet', photo: '91dc2b_1f955e9101b244ffb3531d2ac265e1ee~mv2.jpg', school: 'duPont Manual', bio: 'Loves playing volleyball, baking, and playing the piano.' },
+  { name: 'Veeksha Katta', photo: '91dc2b_39a83594e82249e5a19ac5dee6bbf1ed~mv2.png', school: 'North Oldham', bio: 'President of her school’s Science Fair and active across academics and extracurriculars.' },
+  { name: 'Joseph Ndhiry', photo: '91dc2b_372d1414ea3b4cf7af100cf80918d2ea~mv2.jpeg', school: 'duPont Manual', bio: 'Loves STEM, and also enjoys cooking and vocal music.' },
+  { name: 'Ria', photo: '91dc2b_4c3facfbf46942a385d78aaae5e4d44b~mv2.jpeg', school: 'duPont Manual', bio: 'Interested in the medical field. Plays violin, volleyball, and gymnastics.' },
+]
+const SPONSORS_PUBLIC = ['The Awesome Foundation', 'Karma for Cara', 'The Pollination Project', 'Nickelodeon HALO', 'Samtec Inc.', 'Heine Brothers’']
+const SPONSORS_PRIVATE = ['Mr. Srinivas Pavuluri', 'Ms. Megan Smith', 'Ms. Anne-Britton Arnett', 'Mr. Ajay Singg', 'Mr. Srikanth Mallekav', 'Ms. Rosemary Fama', 'Ms. Aruna Vashishta', 'Mr. Deepak Nagpal', 'Mr. Muralee Achaththekoot', 'Ms. R Nett', 'Mr. Aidan Sheridan-Rabideau', 'Mr. Yuechun Ma', 'Mr. Pradyumna Kumar', 'Mr. and Mrs. Morgan', 'The Jasnoffs', 'Ms. Shiny Jose', 'Mr. Rajeswar Chinnuswami', 'Mr. Chandra Bhanjdeo Purnendu', 'Mr. Vinay Kuriyal', 'Ms. Sivakami Visvanathan', 'Mr. Rama Ravindran', 'Ms. Bharti Gupta', 'Mr. Neel Patel', 'Mr. Tom Devasia', 'Mr. Clay Chew', 'Mr. Miraj Patel', 'Mr. Jaimin Trivedi', 'Ms. Elshaddai Melaku', 'Mr. Jack Deitz', 'Ms. Meena Deshpande', 'Mr. Pradeep Padmanabhan', 'Ms. Shraya Ramani', 'Mr. and Mrs. Agarwal', 'Ms. Anamika Arora', 'Ms. Jaseena Elikkotttil', 'Mr. Navjyot Vidwan', 'Ms. Vidya Iyer', 'Mr. Samir Kulkarni', 'Ms. Devi Sankar', 'Mr. Satish Akula', 'Mr. Fairoj Shaikh', 'Mr. Reise Officer', 'Mr. Dilip Penmecha', 'Mr. Chandra Shekara Julakanti', 'Mr. Kishore Maranganti', 'Mr. Vishnu Reddy Singireddy', 'Mr. Balaji Soundararaj', 'Mr. Srinivas Dharanipragada', 'Mr. Krishna Garla', 'Mr. Edwin Rosenberg', 'Mr. Naveed Mohammed', 'Mr. Arshad Hussain', 'Mr. Eric Scheider', 'Mr. Sheshgiri Pai', 'Mr. Renato Ferreira', 'Ms. Dattatraya Shetty', 'Ms. Mayukha Bhamidipati', 'Ms. Katie Wolff', 'Ms. Smita Ranjan', 'Mr. Yangsheng Chen', 'Mr. Britton Newman', 'Ms. Jahnavi Doddapeneni', 'Mr. Raghavulu Kodumuri', 'Ms. Geetika Garg', 'Mr. Rakesh Duvoor', 'Mr. Dileep K', 'Mr. Kirthivasan Subramanian', 'Mr. John Huff', 'Mr. Sunder Iyer', 'Ms. Sujatha Raman', 'Ms. Yacine Diop', 'Ms. Sanjana Ramanathan', 'Mr. Visvanathan Daivangaperumal', 'Ms. Shabna Puzhakkaraillath', 'Mr. and Ms. Dhareshwar']
+
+/* ---------------- helpers ---------------- */
+// Deterministic "random" so drawings look hand-made but identical every visit.
+const seeded = (s) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646
+// Readable text colour on top of a program's accent colour.
+const onColor = (hex) => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 150 ? '#111' : '#fffdf8' }
+const accentVars = (hex) => ({ '--accent': hex, '--on': onColor(hex) })
+const issueNo = (i) => '#' + String(i + 1).padStart(2, '0')
+
+/* ---------------- shared scroll effects ---------------- */
+function useScrollFx(scope, deps = []) {
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add(MOTION_OK, () => {
+      // Titles: words pop onto the page like comic lettering.
+      gsap.utils.toArray('[data-split]').forEach((el) => {
+        gsap.from(el.querySelectorAll('.w > span'), { autoAlpha: 0, scale: 0.3, rotation: () => gsap.utils.random(-14, 14), duration: 0.6, ease: 'back.out(2.2)', stagger: 0.07, delay: 0.15 })
+      })
+      gsap.set('[data-reveal]', { autoAlpha: 0, y: 40 })
+      ScrollTrigger.batch(scope.current.querySelectorAll('[data-reveal]'), {
+        start: 'top 88%', once: true,
+        onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08 }),
+      })
+      // Groups of panels slap down one after another.
+      gsap.utils.toArray('[data-stagger]').forEach((group) => {
+        gsap.from(group.children, { autoAlpha: 0, y: 60, scale: 0.85, rotation: () => gsap.utils.random(-6, 6), duration: 0.7, ease: 'back.out(1.6)', stagger: 0.07,
+          scrollTrigger: { trigger: group, start: 'top 85%', once: true } })
+      })
+      gsap.utils.toArray('[data-parallax]').forEach((el) => {
+        const amt = parseFloat(el.dataset.parallax || '0.15') * 100
+        gsap.fromTo(el, { yPercent: -amt / 2 }, { yPercent: amt / 2, ease: 'none',
+          scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } })
+      })
+      gsap.utils.toArray('[data-spin]').forEach((el) => {
+        gsap.to(el, { rotation: 28, transformOrigin: '50% 50%', ease: 'none',
+          scrollTrigger: { trigger: el.parentElement, start: 'top top+=76', end: 'bottom top', scrub: true } })
+      })
+    })
+    gsap.utils.toArray('[data-count]').forEach((el) => {
+      const end = Number(el.dataset.count)
+      const fmt = (n) => `${el.dataset.prefix || ''}${Math.round(n).toLocaleString()}${el.dataset.suffix || ''}`
+      if (REDUCED()) { el.textContent = fmt(end); return }
+      const obj = { n: 0 }
+      el.textContent = fmt(0)
+      gsap.to(obj, { n: end, duration: 2, ease: 'power2.out', onUpdate: () => { el.textContent = fmt(obj.n) },
+        scrollTrigger: { trigger: el, start: 'top 90%', once: true } })
+    })
+  }, { scope, dependencies: deps })
+}
+
+/* ---------------- ink primitives ---------------- */
+// Shared SVG textures, clip shapes and filters (rendered once).
+function InkDefs() {
+  return (
+    <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#111" strokeWidth="2" /></pattern>
+        <pattern id="hatchX" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9M0 0H9" stroke="#111" strokeWidth="1.6" /></pattern>
+        <pattern id="hatchV" width="7" height="7" patternUnits="userSpaceOnUse"><line x1="1" y1="0" x2="1" y2="7" stroke="#111" strokeWidth="1.6" /></pattern>
+        <pattern id="hatchW" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#fff" strokeWidth="1.6" /></pattern>
+        <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="6" cy="6" r="2.1" fill="#111" /></pattern>
+        <pattern id="dotsS" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="4" cy="4" r="1.2" fill="#111" /></pattern>
+        <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" /><feDisplacementMap in="SourceGraphic" scale="4" /></filter>
+        <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".02 .5" numOctaves="2" seed="9" /><feDisplacementMap in="SourceGraphic" scale="9" /></filter>
+        <path id="tubeShape" d="M-42 0 L-42 338 A42 42 0 0 0 42 338 L42 0 Z" />
+        <clipPath id="tubeClip"><use href="#tubeShape" /></clipPath>
+        <path id="eyeShape" d="M-150 10 C -90 -80, 80 -95, 150 -15 C 90 60, -80 70, -150 10 Z" />
+        <clipPath id="eyeClip"><use href="#eyeShape" /></clipPath>
+        <path id="flaskShape" d="M940 300 L940 440 L770 740 Q756 768 792 768 L1168 768 Q1204 768 1190 740 L1020 440 L1020 300 Z" />
+        <clipPath id="flaskClip"><use href="#flaskShape" /></clipPath>
+        <path id="fingerShape" d="M-56 -1300 L-56 -60 Q-56 10 0 10 Q56 10 56 -60 L56 -1300 Z" />
+        <clipPath id="fingerClip"><use href="#fingerShape" /></clipPath>
+      </defs>
+    </svg>
+  )
+}
+
+// Manga speed lines that radiate from a point.
+function SpeedLines({ seed = 3, count = 64, color = '#111', className = '', spin }) {
+  const paths = useMemo(() => {
+    const r = seeded(seed)
+    return Array.from({ length: count }, (_, i) => {
+      const a = (i / count) * Math.PI * 2 + (r() - 0.5) * 0.08
+      const r0 = 170 + r() * 140, r1 = 800, w = 0.006 + r() * 0.02
+      const p = (rad, d) => `${(Math.cos(a + d) * rad).toFixed(1)} ${(Math.sin(a + d) * rad).toFixed(1)}`
+      return `M${p(r0, 0)} L${p(r1, w)} L${p(r1, -w)} Z`
+    })
+  }, [seed, count])
+  return (
+    <svg className={className} viewBox="-800 -800 1600 1600" aria-hidden="true" data-spin={spin ? '' : undefined}>
+      <circle r="330" fill="url(#dots)" opacity=".18" />
+      {paths.map((d, i) => <path key={i} d={d} fill={color} opacity={i % 3 ? 0.13 : 0.22} />)}
+    </svg>
+  )
+}
+
+function InkPhoto({ src, alt = '', duo, className = '', parallax, ...rest }) {
+  return (
+    <div className={`ink-photo ${duo ? 'ink-photo--duo' : ''} ${className}`} {...rest}>
+      <img src={src} alt={alt} loading="lazy" data-parallax={parallax} />
+    </div>
+  )
+}
+
+function Split({ text, as: Tag = 'h1', className = '' }) {
+  return (
+    <Tag className={className} data-split aria-label={text}>
+      {text.split(' ').map((word, i) => <span className="w" aria-hidden="true" key={i}><span>{word}</span>{' '}</span>)}
+    </Tag>
+  )
+}
+
+/* ---------------- layout ---------------- */
+function Nav() {
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const { pathname } = useLocation()
+  useEffect(() => { setOpen(false) }, [pathname])
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  useEffect(() => { document.body.style.overflow = open ? 'hidden' : '' }, [open])
+  const isActive = (item) => item.to === '/' ? pathname === '/' :
+    pathname.startsWith(item.to) || (item.children || []).some((c) => pathname.startsWith(c.to))
+  // Logo always takes you home; if you're already home, it glides back to the top.
+  const goHome = (e) => {
+    setOpen(false)
+    if (pathname === '/') { e.preventDefault(); window.scrollTo({ top: 0, behavior: REDUCED() ? 'auto' : 'smooth' }) }
+  }
+  return (
+    <header className={`nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
+      <div className="nav__inner">
+        <Link to="/" className="nav__logo" aria-label="STEMY home" onClick={goHome}><img src={LOGO} alt="STEMY" width="179" height="40" /></Link>
+        <button className="nav__toggle" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
+          <span /><span /><span /><span className="sr">Menu</span>
+        </button>
+        <nav id="site-nav" aria-label="Site">
+          <ul className="nav__list">
+            {NAV.map((item) => (
+              <li key={item.to} className={`nav__item ${isActive(item) ? 'is-active' : ''}`}>
+                <NavLink to={item.to} end={item.to === '/'}>{item.label}</NavLink>
+                {item.children && (
+                  <ul className="nav__sub">{item.children.map((c) => <li key={c.to}><NavLink to={c.to} end>{c.label}</NavLink></li>)}</ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  )
+}
+
+function Socials() {
+  return <ul className="socials">{SOCIAL.map((s) => <li key={s.label}><a href={s.href} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul>
+}
+
+function Footer() {
+  return (
+    <footer className="footer">
+      <div className="wrap">
+        <p className="footer__big" aria-hidden="true">STEM + <b>YOUTH</b></p>
+        <div className="footer__grid">
+          <div>
+            <Link to="/" className="footer__logo" aria-label="STEMY home"><img src={LOGO} alt="STEMY" width="152" height="34" /></Link>
+            <p>An entirely student-run 501(c)(3) nonprofit breaking gender, racial, and socioeconomic barriers in STEM.</p>
+          </div>
+          <div>
+            <h3>Join us!</h3>
+            <p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><br />{CONTACT.city}</p>
+            <Socials />
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <ul className="footer__links">{NAV.filter((n) => n.to !== '/').map((n) => <li key={n.to}><Link to={n.to}>{n.label}</Link></li>)}</ul>
+          </div>
+        </div>
+        <div className="footer__legal"><span>© {new Date().getFullYear()} STEMY. All rights reserved.</span><span>Louisville, Kentucky</span></div>
+      </div>
+    </footer>
+  )
+}
+
+// Every inner page opens like a comic cover: issue tag, popping title, narration box, inked photo.
+function PageHero({ kicker, title, intro, image, accent, cx }) {
+  return (
+    <section className={`cover ${image ? '' : 'cover--plain'}`} style={{ ...(accent ? accentVars(accent) : {}), '--cx': cx || (image ? '72%' : '82%') }}>
+      <SpeedLines className="cover__lines" seed={title.length} spin />
+      <div className="wrap cover__inner">
+        <div>
+          {kicker && <p className="tag" data-reveal>{kicker}</p>}
+          <Split text={title} className="shout cover__title" />
+          {intro && <p className="narr cover__intro" data-reveal>{intro}</p>}
+        </div>
+        {image && (
+          <div className="cover__art" data-reveal>
+            <InkPhoto src={image} duo />
+            <span className="tag tag--green">STEMY · Louisville</span>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+function ProgramCover({ p, i }) {
+  return (
+    <Link to={`/programs/${p.slug}`} className="issue" style={accentVars(p.color)}>
+      <div className="issue__top"><span>Issue {issueNo(i)}</span><span>{p.kind}</span></div>
+      <InkPhoto src={fill(p.images[0], 640, 480)} />
+      <div className="issue__body">
+        <h3>{p.name}</h3>
+        <p>{p.tagline}</p>
+        <span className="issue__more">Read the issue →</span>
+      </div>
+    </Link>
+  )
+}
+
+/* ---------------- home: the ink film ---------------- */
+const CAPTIONS = [
+  [0, 1, '<strong>One push</strong> is all it takes.'],
+  [1.8, 2, '<strong>Curiosity</strong> starts young. Every kid deserves to see what STEM can do.'],
+  [3.95, 3, 'Three ingredients. One mission: <strong>break the barriers</strong> to STEM.'],
+  [4.6, 3, '<strong>Explore.</strong> Hands-on workshops in Louisville classrooms.'],
+  [5.1, 3, '<strong>Educate.</strong> High schoolers teaching the next generation.'],
+  [5.6, 3, '<strong>Empower.</strong> Kits, a research journal, and a voice for young scientists.'],
+  [6.1, 4, 'Students fuel it. <strong>Kids feel it.</strong>'],
+  [8.7, 5, 'Built <strong>by students</strong>, for students.'],
+]
+const TUBES = [
+  { x: 560, color: '#3ba9f1', label: 'EXPLORE' },
+  { x: 800, color: '#64b743', label: 'EDUCATE' },
+  { x: 1040, color: '#f5c518', label: 'EMPOWER' },
+]
+
+function Eye({ x, flip }) {
+  return (
+    <g transform={`translate(${x} 450)${flip ? ' scale(-1 1)' : ''}`}>
+      <path d="M-150 -128 Q0 -186 150 -128" fill="none" stroke="#111" strokeWidth="18" strokeLinecap="round" />
+      <path d="M-150 -120 Q0 -170 150 -120 L150 -90 Q0 -130 -150 -96 Z" fill="url(#hatch)" opacity=".6" />
+      <use href="#eyeShape" fill="#fff" />
+      <g clipPath="url(#eyeClip)">
+        <g className="look">
+          <circle r="74" fill="#fff" stroke="#111" strokeWidth="6" />
+          <circle r="74" fill="url(#hatchX)" />
+          <circle r="56" fill="none" stroke="#111" strokeWidth="4" />
+          <circle r="36" fill="#111" />
+          <circle cx="-26" cy="-28" r="17" fill="#fff" />
+          <circle cx="22" cy="20" r="7" fill="#fff" />
+        </g>
+        <rect x="-160" y="-110" width="320" height="70" fill="url(#hatch)" opacity=".7" />
+        <rect className="lid" x="-170" y="-310" width="340" height="200" fill="#f3efe4" />
+      </g>
+      <path d="M-162 14 C -92 -84, 82 -102, 162 -18" fill="none" stroke="#111" strokeWidth="15" strokeLinecap="round" />
+      <path d="M-154 8 l-32 -12 M-146 -8 l-28 -24 M-130 -24 l-16 -32" stroke="#111" strokeWidth="7" strokeLinecap="round" />
+      <path d="M-130 30 C -70 62, 70 56, 140 -6" fill="none" stroke="#111" strokeWidth="4" />
+    </g>
+  )
+}
+
+function InkFilm() {
+  const root = useRef(null)
+  const [portrait, setPortrait] = useState(() => window.innerWidth < window.innerHeight * 0.9)
+  useEffect(() => {
+    const f = () => setPortrait(window.innerWidth < window.innerHeight * 0.9)
+    window.addEventListener('resize', f)
+    return () => window.removeEventListener('resize', f)
+  }, [])
+  const par = portrait ? 'xMidYMid meet' : 'xMidYMid slice'
+
+  const art = useMemo(() => {
+    const r = seeded(11)
+    const speed = Array.from({ length: 56 }, (_, i) => {
+      const a = (i / 56) * Math.PI * 2 + (r() - 0.5) * 0.08
+      const r0 = 300 + r() * 80, r1 = r0 + 220 + r() * 480, w = 0.01 + r() * 0.018
+      const p = (rad, d) => `${(800 + Math.cos(a + d) * rad).toFixed(1)} ${(560 + Math.sin(a + d) * rad * 0.62).toFixed(1)}`
+      return `M${p(r0, 0)} L${p(r1, w)} L${p(r1, -w)} Z`
+    })
+    const streaks = Array.from({ length: 200 }, () => {
+      const x = r() * 1600, y = -100 + r() * 600
+      return { x, y, x2: x + (r() - 0.5) * 12, y2: y + 120 + r() * 520, w: 0.6 + r() * 2.6, o: 0.08 + r() * 0.42 }
+    })
+    const cols = Array.from({ length: 6 }, (_, i) => 452 + i * 132)
+    return { speed, streaks, cols }
+  }, [])
+
+  useGSAP(() => {
+    const q = (s) => root.current.querySelector(s)
+    const qa = (s) => [...root.current.querySelectorAll(s)]
+    const cap = q('.film__cap'), count = q('.film__count b'), bar = q('.film__bar i'), cue = q('.film__cue')
+
+    // Idle life: fizzing bubbles and blinking eyes.
+    const r = seeded(5)
+    qa('.fizz').forEach((c) => {
+      const top = +c.dataset.top, bot = +c.dataset.bot
+      gsap.fromTo(c, { attr: { cy: bot }, opacity: 1 }, { attr: { cy: top }, opacity: 0, duration: 1.6 + r() * 1.6, repeat: -1, delay: r() * 3, ease: 'none' })
+    })
+    gsap.timeline({ repeat: -1, repeatDelay: 2.6 })
+      .to(qa('.lid'), { attr: { y: -110 }, duration: 0.09, ease: 'power2.in' })
+      .to(qa('.lid'), { attr: { y: -310 }, duration: 0.14, ease: 'power2.out' })
+
+    // Eyes follow the pointer until the camera dives in.
+    const looks = qa('.look')
+    const lx = looks.map((n) => gsap.quickTo(n, 'x', { duration: 0.5, ease: 'power3' }))
+    const ly = looks.map((n) => gsap.quickTo(n, 'y', { duration: 0.5, ease: 'power3' }))
+    let lock = false, last = [0, 0]
+    const look = (nx, ny) => { last = [nx, ny]; if (lock) nx = ny = 0; lx[0](nx * 40); lx[1](-nx * 40); ly.forEach((f) => f(ny * 18)) }
+    const onMove = (e) => look((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1)
+    window.addEventListener('pointermove', onMove)
+
+    let lastCap = -1
+    const hud = (t, progress) => {
+      let idx = 0
+      CAPTIONS.forEach((c, i) => { if (t >= c[0]) idx = i })
+      if (idx !== lastCap) {
+        lastCap = idx
+        cap.innerHTML = CAPTIONS[idx][2]
+        cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap')
+      }
+      count.textContent = '0' + CAPTIONS[idx][1]
+      bar.style.transform = `scaleX(${progress})`
+      cue.style.opacity = t < 0.3 ? 1 : 0
+      cap.style.opacity = t > 9.6 ? 0 : 1
+      const was = lock; lock = t > 3
+      if (lock !== was) look(...last)
+    }
+
+    const reduce = REDUCED()
+    const tl = gsap.timeline({
+      defaults: { ease: 'power2.inOut' },
+      paused: reduce,
+      scrollTrigger: reduce ? undefined : {
+        trigger: root.current, start: 'top top+=76', end: '+=1000%', pin: true, scrub: 1,
+        onUpdate: (self) => hud(self.progress * self.animation.duration(), self.progress),
+      },
+    })
+
+    // 1. A finger presses START; speed lines; green floods the panel.
+    tl.from('.f-finger', { x: 520, y: -560, duration: 1, ease: 'power2.out' }, 0)
+      .to('.f-finger', { y: '+=26', duration: 0.15, ease: 'power3.in' }, 1)
+      .to('.f-btntop', { y: 26, duration: 0.15, ease: 'power3.in' }, 1)
+      .fromTo('.f-speed', { opacity: 0, scale: 0.85, svgOrigin: '800 560' }, { opacity: 1, scale: 1, svgOrigin: '800 560', duration: 0.2, ease: 'power4.out' }, 1.12)
+      .to('.film__flood', { clipPath: 'circle(150% at 50% 62%)', duration: 0.6, ease: 'power3.in' }, 1.2)
+      .set('.film__s1', { autoAlpha: 0 }, 1.8)
+      .set('.film__s2', { autoAlpha: 1 }, 1.8)
+      .to('.film__flood', { autoAlpha: 0, duration: 0.3 }, 1.8)
+    // 2. A slit opens on a pair of eyes; the camera dives into a pupil.
+      .to(['.f-slit', '.f-slitframe'], { attr: { y: 260, height: 380 }, duration: 0.6, ease: 'power3.out' }, 2.0)
+      .to('.f-eyezoom', { scale: 42, svgOrigin: '620 450', duration: 0.75, ease: 'power3.in' }, 3.2)
+      .set('.film__s2', { autoAlpha: 0 }, 3.95)
+      .set('.film__s3', { autoAlpha: 1 }, 3.95)
+    // 3. Three tubes rise from the dark and fill: Explore, Educate, Empower.
+      .from('.f-tubes', { y: 520, duration: 0.5, ease: 'power3.out' }, 3.95)
+      .from('.f-streaks', { y: -400, duration: 2.2, ease: 'none' }, 3.95)
+    qa('.f-liquid').forEach((liq, i) => {
+      tl.to(liq, { attr: { transform: 'translate(0 90)' }, duration: 0.5, ease: 'power1.inOut' }, 4.5 + i * 0.5)
+        .to(qa('.f-tlabel')[i], { opacity: 1, duration: 0.2 }, 4.7 + i * 0.5)
+    })
+    tl.to('.film__s3', { autoAlpha: 0, duration: 0.3 }, 6.1)
+      .set('.film__s4', { autoAlpha: 1 }, 6.1)
+      .from('.film__s4 svg', { opacity: 0, duration: 0.3 }, 6.1)
+    // 4. The green tube pours into a flask; the numbers rise with it.
+      .from('.f-pour', { x: -700, y: -260, rotation: 50, svgOrigin: '0 0', duration: 0.5, ease: 'power3.out' }, 6.2)
+      .to('.f-stream', { attr: { height: 520 }, duration: 0.25, ease: 'power1.in' }, 6.7)
+      .to('.f-flaskliquid', { attr: { transform: 'translate(0 160)' }, duration: 1.2, ease: 'none' }, 6.9)
+    qa('.film__stat strong').forEach((c, i) => {
+      const o = { v: 0 }, s = STATS[i]
+      tl.fromTo(c.parentElement, { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.15, ease: 'back.out(3)' }, 6.95 + i * 0.38)
+        .to(o, { v: s.value, duration: 0.35, ease: 'power1.out', onUpdate: () => { c.textContent = (s.prefix || '') + Math.round(o.v).toLocaleString() + (s.suffix || '') } }, 6.95 + i * 0.38)
+    })
+    // 5. The flask overflows; pull back out of the green to reveal the school.
+    tl.to('.f-flaskliquid', { attr: { transform: 'translate(0 -40)' }, duration: 0.3, ease: 'power2.in' }, 8.15)
+      .set('.film__flood', { autoAlpha: 1, clipPath: 'circle(0% at 61% 62%)' }, 8.2)
+      .to('.film__flood', { clipPath: 'circle(150% at 61% 62%)', duration: 0.5, ease: 'power3.in' }, 8.2)
+      .set('.film__s4', { autoAlpha: 0 }, 8.7)
+      .set('.film__s5', { autoAlpha: 1 }, 8.7)
+      .to('.film__flood', { autoAlpha: 0, duration: 0.2 }, 8.75)
+      .fromTo('.f-school', { scale: 7, svgOrigin: '800 600' }, { scale: 1, svgOrigin: '800 600', duration: 1, ease: 'power2.out' }, 8.7)
+      .fromTo('.film__cta', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'back.out(2)' }, 9.6)
+      .to({}, { duration: 0.5 }, 10)
+
+    if (reduce) { tl.progress(1); hud(tl.duration(), 1) }
+    return () => window.removeEventListener('pointermove', onMove)
+  }, { scope: root })
+
+  const jumpAhead = () => {
+    const st = ScrollTrigger.getAll().find((s) => s.trigger === root.current)
+    if (st) window.scrollTo({ top: st.start + (st.end - st.start) * 0.23, behavior: 'smooth' })
+  }
+  const shake = (e, t) => {
+    gsap.to(e.currentTarget, { keyframes: { rotation: [-7, 6, -4, 2, 0] }, duration: 0.6, svgOrigin: `${t.x} 600` })
+  }
+
+  return (
+    <section className="film" ref={root} aria-label="STEMY, told in five panels">
+      {/* 1. press start */}
+      <div className="film__scene film__s1">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio={par} aria-hidden="true">
+          <rect width="1600" height="900" fill="url(#dotsS)" opacity=".16" />
+          <g className="f-speed" opacity="0">{art.speed.map((d, i) => <path key={i} d={d} fill="#111" />)}</g>
+          <g className="clickable" onClick={jumpAhead}>
+            <ellipse cx="800" cy="700" rx="320" ry="70" fill="url(#dots)" opacity=".55" />
+            <path d="M540 600 L540 650 A260 80 0 0 0 1060 650 L1060 600 Z" fill="#1c1c1c" stroke="#111" strokeWidth="6" />
+            <ellipse cx="800" cy="600" rx="260" ry="80" fill="#2b2b2b" stroke="#111" strokeWidth="6" />
+            <ellipse cx="800" cy="600" rx="260" ry="80" fill="url(#hatchW)" opacity=".25" />
+            <g className="f-btntop">
+              <path d="M600 556 L600 592 A200 60 0 0 0 1000 592 L1000 556 Z" fill="#3f8a26" stroke="#111" strokeWidth="6" />
+              <path d="M880 600 A200 60 0 0 0 1000 592 L1000 556 L880 570Z" fill="url(#hatch)" opacity=".5" />
+              <ellipse cx="800" cy="556" rx="200" ry="60" fill="#64b743" stroke="#111" strokeWidth="6" />
+              <path d="M650 540 A170 45 0 0 1 760 508" fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" opacity=".8" />
+              <text transform="translate(800 576) scale(1 .42)" textAnchor="middle" fontFamily="Lato" fontWeight="900" fontSize="96" letterSpacing="6" fill="#111">START</text>
+            </g>
+          </g>
+          <g transform="translate(800 548)">
+            <g className="f-finger">
+              <g transform="rotate(28)" filter="url(#ink)">
+                <use href="#fingerShape" fill="#fff" stroke="#111" strokeWidth="7" />
+                <g clipPath="url(#fingerClip)"><rect x="16" y="-1300" width="44" height="1320" fill="url(#hatch)" /></g>
+                <path d="M-34 -34 Q-36 -104 0 -110 Q36 -104 34 -34 Q0 -16 -34 -34Z" fill="#fff" stroke="#111" strokeWidth="4" />
+                <path d="M-20 -88 Q0 -96 20 -88" fill="none" stroke="#111" strokeWidth="2.5" />
+                <path d="M-34 -270 Q0 -256 34 -270 M-26 -286 Q0 -276 26 -286" fill="none" stroke="#111" strokeWidth="4" strokeLinecap="round" />
+                <path d="M-34 -520 Q0 -506 34 -520 M-24 -536 Q0 -528 24 -536" fill="none" stroke="#111" strokeWidth="4" strokeLinecap="round" />
+                <rect x="-90" y="-1300" width="180" height="520" fill="#111" />
+                <rect x="-90" y="-800" width="180" height="26" fill="#64b743" stroke="#111" strokeWidth="5" />
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      {/* 2. the eyes */}
+      <div className="film__scene film__s2">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio={par} aria-hidden="true">
+          <g className="f-eyezoom">
+            <rect x="-400" y="-400" width="2400" height="1700" fill="#64b743" />
+            <rect x="-400" y="-400" width="2400" height="1700" fill="url(#hatch)" opacity=".16" />
+            <clipPath id="filmSlit"><rect className="f-slit" x="230" y="450" width="1140" height="0" /></clipPath>
+            <g clipPath="url(#filmSlit)">
+              <rect x="230" y="200" width="1140" height="500" fill="#f3efe4" />
+              <rect x="230" y="200" width="1140" height="500" fill="url(#dotsS)" opacity=".25" />
+              <Eye x={620} />
+              <Eye x={980} flip />
+            </g>
+            <rect className="f-slitframe" x="230" y="450" width="1140" height="0" fill="none" stroke="#111" strokeWidth="18" />
+          </g>
+        </svg>
+      </div>
+
+      {/* 3. three tubes */}
+      <div className="film__scene film__s3">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio={par} aria-hidden="true">
+          <g className="f-streaks" filter="url(#rough)">
+            {art.streaks.map((s, i) => <line key={i} x1={s.x} y1={s.y} x2={s.x2} y2={s.y2} stroke="#fff" strokeWidth={s.w} opacity={s.o} strokeLinecap="round" />)}
+          </g>
+          <g className="f-tubes">
+            {TUBES.map((t) => (
+              <g key={t.x} transform={`translate(${t.x} 220)`} className="clickable" onClick={(e) => shake(e, t)}>
+                <g clipPath="url(#tubeClip)">
+                  <rect className="f-liquid" x="-42" y="0" width="84" height="390" fill={t.color} transform="translate(0 390)" />
+                  <rect x="10" y="0" width="34" height="390" fill="url(#hatch)" opacity=".45" />
+                  {[0, 1, 2, 3, 4, 5].map((k) => <circle key={k} className="fizz" data-top="60" data-bot="370" cx={-26 + k * 10} cy="370" r={3 + (k % 3) * 2} fill="none" stroke="#111" strokeWidth="2.5" />)}
+                </g>
+                <use href="#tubeShape" fill="none" stroke="#fff" strokeWidth="6" />
+                <path d="M-26 20 L-26 300" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity=".55" />
+                <ellipse cy="0" rx="52" ry="11" fill="#0f0f0f" stroke="#fff" strokeWidth="6" />
+              </g>
+            ))}
+            <rect x="440" y="470" width="720" height="44" fill="#f3efe4" stroke="#111" strokeWidth="5" />
+            <rect x="440" y="470" width="720" height="44" fill="url(#hatch)" opacity=".35" />
+            <rect x="380" y="612" width="840" height="26" fill="#f3efe4" stroke="#111" strokeWidth="5" />
+            <rect x="380" y="638" width="840" height="76" fill="#1d1d1d" stroke="#f3efe4" strokeWidth="4" />
+            <rect x="380" y="638" width="840" height="76" fill="url(#hatchW)" opacity=".35" />
+            <rect x="462" y="514" width="22" height="98" fill="#f3efe4" stroke="#111" strokeWidth="4" />
+            <rect x="1116" y="514" width="22" height="98" fill="#f3efe4" stroke="#111" strokeWidth="4" />
+            <g fontFamily="Lato" fontWeight="900" fontSize="30" letterSpacing="4" fill="#fff" textAnchor="middle">
+              {TUBES.map((t) => <text key={t.x} className="f-tlabel" x={t.x} y="688" opacity="0">{t.label}</text>)}
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      {/* 4. the pour */}
+      <div className="film__scene film__s4">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio={par} aria-hidden="true">
+          <circle cx="980" cy="540" r="520" fill="url(#dots)" opacity=".18" />
+          <ellipse cx="980" cy="785" rx="300" ry="34" fill="url(#hatch)" opacity=".6" />
+          <g clipPath="url(#flaskClip)">
+            <rect width="1600" height="900" fill="#fff" />
+            <rect className="f-stream" x="972" y="250" width="18" height="0" fill="#64b743" stroke="#111" strokeWidth="3" />
+            <g className="f-flaskliquid" transform="translate(0 480)">
+              <path d="M700 300 Q780 284 860 300 T1020 300 T1180 300 T1340 300 V900 H700 Z" fill="#64b743" />
+              <rect x="1060" y="300" width="180" height="600" fill="url(#hatch)" opacity=".35" />
+            </g>
+            {Array.from({ length: 12 }, (_, k) => <circle key={k} className="fizz" data-top="440" data-bot="760" cx={810 + k * 30} cy="760" r={4 + (k % 4) * 2.5} fill="none" stroke="#111" strokeWidth="2.5" />)}
+          </g>
+          <use href="#flaskShape" fill="none" stroke="#111" strokeWidth="8" strokeLinejoin="round" />
+          <path d="M800 728 L930 470" stroke="#fff" strokeWidth="10" strokeLinecap="round" opacity=".8" />
+          <rect x="926" y="286" width="108" height="22" rx="6" fill="#f3efe4" stroke="#111" strokeWidth="6" />
+          <g transform="translate(982 246)">
+            <g className="f-pour" transform="rotate(115)">
+              <g clipPath="url(#tubeClip)">
+                <rect x="-42" y="0" width="84" height="150" fill="#64b743" />
+                <rect x="10" y="0" width="34" height="390" fill="url(#hatch)" opacity=".4" />
+              </g>
+              <use href="#tubeShape" fill="#ffffff22" stroke="#111" strokeWidth="6" />
+              <ellipse cy="0" rx="52" ry="11" fill="#f3efe4" stroke="#111" strokeWidth="6" />
+            </g>
+          </g>
+        </svg>
+        <div className="film__stats">
+          {STATS.map((s) => <div className="film__stat" key={s.label}><strong>0</strong><span>{s.label}</span></div>)}
+        </div>
+      </div>
+
+      {/* 5. the school */}
+      <div className="film__scene film__s5">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio={par} aria-hidden="true">
+          <rect width="1600" height="900" fill="url(#dotsS)" opacity=".2" />
+          <g transform="translate(120 172) scale(.85)">
+            <g className="f-school" filter="url(#ink)">
+              <rect x="420" y="430" width="760" height="330" fill="#64b743" />
+              <rect x="420" y="430" width="760" height="330" fill="url(#hatch)" opacity=".15" />
+              <path d="M380 380 L800 230 L1220 380 Z" fill="#fff" stroke="#111" strokeWidth="7" strokeLinejoin="round" />
+              <path d="M440 372 L800 250 L1160 372 Z" fill="url(#hatchX)" opacity=".35" />
+              <text x="800" y="356" textAnchor="middle" fontFamily="Lato" fontWeight="900" fontSize="74" letterSpacing="6" fill="#64b743" stroke="#111" strokeWidth="3">STEMY</text>
+              <rect x="370" y="380" width="860" height="50" fill="#fff" stroke="#111" strokeWidth="7" />
+              <rect x="370" y="410" width="860" height="20" fill="url(#hatch)" />
+              {art.cols.map((x) => (
+                <g key={x}>
+                  <rect x={x - 6} y="430" width="82" height="22" fill="#fff" stroke="#111" strokeWidth="5" />
+                  <rect x={x} y="452" width="70" height="290" fill="#fff" stroke="#111" strokeWidth="5" />
+                  <rect x={x + 40} y="452" width="30" height="290" fill="url(#hatchV)" />
+                  <rect x={x - 6} y="740" width="82" height="20" fill="#fff" stroke="#111" strokeWidth="5" />
+                </g>
+              ))}
+              <rect x="360" y="760" width="880" height="30" fill="#fff" stroke="#111" strokeWidth="6" />
+              <rect x="320" y="790" width="960" height="30" fill="#fff" stroke="#111" strokeWidth="6" />
+              <rect x="280" y="820" width="1040" height="40" fill="#fff" stroke="#111" strokeWidth="6" />
+              <rect x="280" y="840" width="1040" height="20" fill="url(#hatch)" />
+            </g>
+          </g>
+        </svg>
+        <div className="film__cta">
+          <h1 className="shout">exploring, educating, empowering.</h1>
+          <div className="btns">
+            <Link className="btn" to="/members#join">Become a member</Link>
+            <Link className="btn btn--paper" to="/programs">See our programs</Link>
+          </div>
+        </div>
+      </div>
+
+      <div className="film__flood" />
+      <div className="film__hud">
+        <span className="film__title">Student-driven STEM · Louisville</span>
+        <span className="film__count"><b>01</b> / 05</span>
+        <span className="film__cue">Scroll</span>
+        <p className="film__cap" aria-live="polite"><strong>One push</strong> is all it takes.</p>
+        <div className="film__bar"><i /></div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------- pages ---------------- */
+const MISSION = [['Break'], ['gender,', 'b'], ['racial,', 'b'], ['and'], ['socioeconomic', 'b'], ['barriers'], ['through'], ['student-driven', 'b'], ['STEM', 'b'], ['education.', 'b']]
+
+function Home() {
+  const root = useRef(null)
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add(MOTION_OK, () => {
+      gsap.fromTo('.mission__text span', { opacity: 0.12 }, { opacity: 1, stagger: 0.1, ease: 'none',
+        scrollTrigger: { trigger: '.mission', start: 'top 70%', end: 'bottom 65%', scrub: true } })
+      gsap.fromTo('.event__frame', { clipPath: 'inset(10% 12% 10% 12%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
+        scrollTrigger: { trigger: '.event', start: 'top 85%', end: 'center center', scrub: true } })
+    })
+    // The story reads like a comic strip sliding past.
+    mm.add(`${MOTION_OK} and (min-width: 900px)`, () => {
+      const track = root.current.querySelector('.strip__track')
+      const distance = () => track.scrollWidth - window.innerWidth
+      gsap.to(track, { x: () => -distance(), ease: 'none',
+        scrollTrigger: { trigger: '.strip', start: 'top top+=76', end: () => `+=${distance()}`, pin: true, scrub: 0.8, invalidateOnRefresh: true,
+          onUpdate: (self) => gsap.set('.strip__progress i', { scaleX: self.progress }) } })
+    })
+  }, { scope: root })
+  useScrollFx(root)
+
+  return (
+    <div ref={root}>
+      <InkFilm />
+
+      <section className="section mission">
+        <div className="wrap split">
+          <div>
+            <p className="tag" data-reveal>Our mission</p>
+            <p className="mission__text">{MISSION.map(([w, b], i) => <span key={i} className={b ? 'b' : ''}>{w} </span>)}</p>
+          </div>
+          <div className="mission__art" data-reveal><InkPhoto src={fill(IMAGES.hero, 900, 900)} alt="STEMY volunteers with a class of elementary students" duo /></div>
+        </div>
+      </section>
+
+      <section className="strip section--ink" aria-labelledby="story-title">
+        <div className="wrap strip__head">
+          <p className="tag tag--green">Our story</p>
+          <h2 className="h2" id="story-title">From a science fair club to a citywide movement</h2>
+        </div>
+        <div className="strip__track">
+          {STORY.map((s, i) => (
+            <article className="strip__panel" key={s.year}>
+              <InkPhoto src={fill(s.image, 800, 500)} />
+              <div className="strip__body">
+                <span className="strip__num">Panel 0{i + 1}</span>
+                <p className="strip__year">{s.year}</p>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </article>
+          ))}
+          <article className="strip__panel strip__panel--cta">
+            <h3>Run by students, for students.</h3>
+            <Link className="btn btn--paper" to="/about">Read our story</Link>
+          </article>
+        </div>
+        <div className="wrap strip__progress" aria-hidden="true"><i /></div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 className="h2" data-reveal>Pick an <em>issue</em></h2>
+            <p data-reveal>Hands-on workshops in Louisville schools, a student research journal, and the teams that keep it all running.</p>
+          </div>
+          <ul className="covers" data-stagger>{PROGRAMS.map((p, i) => <li key={p.slug}><ProgramCover p={p} i={i} /></li>)}</ul>
+        </div>
+      </section>
+
+      <section className="section section--paper2 event">
+        <div className="wrap"><div className="sec-head"><h2 className="h2" data-reveal>Now showing</h2><p data-reveal>Our annual September fundraiser.</p></div></div>
+        <Link to="/events/sepstember" className="event__frame">
+          <img src={fill(IMAGES.sepstember, 1600, 653)} alt="sepSTEMber, a STEMY initiative" loading="lazy" />
+          <div className="event__cap narr">
+            <strong>sepSTEMber</strong>
+            <span>Teams of members compete to fund a new year of workshops.</span>
+          </div>
+        </Link>
+      </section>
+
+      <section className="section section--green joinband">
+        <div className="wrap">
+          <Split as="h2" text="Join us!" className="shout" />
+          <div className="bubble" data-reveal>High schooler who loves STEM, design, outreach, or working with kids? Help us bridge the STEM gap in Louisville.</div>
+          <div className="btns btns--center" data-reveal>
+            <Link className="btn btn--paper" to="/members#join">Become a member</Link>
+            <Link className="btn btn--ink" to="/donate">Support our work</Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+function About() {
+  const root = useRef(null)
+  useGSAP(() => {
+    gsap.matchMedia().add(MOTION_OK, () => {
+      gsap.fromTo('.tl__line i', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.tl', start: 'top 60%', end: 'bottom 60%', scrub: true } })
+      gsap.utils.toArray('.tl__item').forEach((el) => {
+        gsap.from(el, { autoAlpha: 0, x: el.classList.contains('is-right') ? 80 : -80, rotation: el.classList.contains('is-right') ? 4 : -4, duration: 0.8, ease: 'back.out(1.4)', scrollTrigger: { trigger: el, start: 'top 82%', once: true } })
+      })
+    })
+  }, { scope: root })
+  useScrollFx(root)
+  return (
+    <div ref={root}>
+      <PageHero kicker="About us · Our story" title="STEM + Youth = STEMY" image={fill(IMAGES.about, 900, 990)}
+        intro="STEMY is an entirely student-run nonprofit on a mission to break entrenched racial, gender, and socioeconomic barriers in science, technology, engineering, and mathematics." />
+      <section className="section">
+        <div className="wrap narrow">
+          <p className="tag" data-reveal>Who we are</p>
+          <p className="lead" data-reveal>As a youth-driven organization of passionate high school STEM students, we are uniquely equipped to build enthusiasm and connect with our STEM-disadvantaged peers. Through peer-to-peer workshops with elementary and middle schoolers, a formal scientific journal, and science kits, we’ve directly reached over <em>2,500 students</em>.</p>
+        </div>
+      </section>
+      <section className="section section--paper2">
+        <div className="wrap">
+          <div className="sec-head"><h2 className="h2" data-reveal>How we got <em>here</em></h2></div>
+          <div className="tl">
+            <div className="tl__line" aria-hidden="true"><i /></div>
+            {STORY.map((s, i) => (
+              <article key={s.year} className={`tl__item ${i % 2 ? 'is-right' : ''}`}>
+                <div className="panel"><p className="tl__year">{s.year}</p><h3>{s.title}</h3><p>{s.text}</p></div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="wrap split split--top" data-stagger>
+          <div className="panel" style={{ padding: 32 }}>
+            <h2 className="h2">Stay in the loop</h2>
+            <p>Want updates on what STEMY is doing? Send us a note and we’ll add you to our mailing list.</p>
+            <Link to="/contact" className="btn">Join the mailing list</Link>
+          </div>
+          <div className="panel" style={{ padding: 32, background: 'var(--green)' }}>
+            <h2 className="h2">Meet the team</h2>
+            <p>Every program at STEMY is planned and taught by high school students from across Louisville.</p>
+            <Link to="/members" className="btn btn--paper">Our members</Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+function Person({ p, big }) {
+  return (
+    <article className="card-p">
+      {p.role && <p className="tag tag--green card-p__role">{p.role}</p>}
+      <InkPhoto src={fill(p.photo, big ? 520 : 400, big ? 520 : 400)} alt={p.name} />
+      <h3>{p.name}</h3>
+      {p.school ? <p className="card-p__school">{p.school.startsWith('Class') ? p.school : `${p.school} High School`}</p> : <p className="card-p__school">STEMY member</p>}
+      <p className="bubble bubble--up">{p.bio}</p>
+    </article>
+  )
+}
+
+function Members() {
+  const root = useRef(null)
+  useScrollFx(root)
+  const members = MEMBERS.filter((m) => !LEADERSHIP.some((l) => l.name === m.name))
+  return (
+    <div ref={root}>
+      <PageHero kicker="Members" title="The students behind STEMY" image={fill(IMAGES.team, 900, 990)}
+        intro="Every workshop, journal issue, and fundraiser is planned and run by high schoolers from across the Louisville area." />
+      <section className="section">
+        <div className="wrap">
+          <div className="sec-head"><h2 className="h2" data-reveal>Leadership <em>team</em></h2><p data-reveal>Each officer also heads one of our programs or departments.</p></div>
+          <ul className="people people--lead" data-stagger>{LEADERSHIP.map((p) => <li key={p.name}><Person p={p} big /></li>)}</ul>
+        </div>
+      </section>
+      <section className="section section--paper2">
+        <div className="wrap">
+          <div className="sec-head"><h2 className="h2" data-reveal>Our <em>members</em></h2><p data-reveal>Meet the next generation of STEMY.</p></div>
+          <ul className="people" data-stagger>{members.map((p) => <li key={p.name}><Person p={p} /></li>)}</ul>
+        </div>
+      </section>
+      <section className="section" id="join">
+        <div className="wrap split">
+          <div className="join__art" data-reveal><InkPhoto src={fill(IMAGES.join, 900, 900)} alt="STEMY members at a workshop" duo /></div>
+          <div>
+            <p className="tag" data-reveal>Become a member</p>
+            <h2 className="h2" data-reveal>Help break STEM barriers in <em>Louisville</em></h2>
+            <p data-reveal>Are you a high schooler who enjoys STEM, outreach, design, or working with kids? New members complete six months of training with STEMY while teaching workshops, making memories, and bridging the STEM gap at home. After training, you join a program team as a full member.</p>
+            <div className="stamp" data-reveal>
+              <b>Closed</b>
+              <div><strong>Applications for the 2026 cycle are closed.</strong><span>The next application cycle opens in early 2027.</span></div>
+            </div>
+            <div className="btns" data-reveal>
+              <a className="btn" href={`mailto:${CONTACT.email}?subject=Notify%20me%20when%20member%20applications%20open`}>Notify me</a>
+              <a className="btn btn--paper" href={`mailto:${CONTACT.email}`}>Ask a question</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+function Sponsors() {
+  const root = useRef(null)
+  useScrollFx(root)
+  return (
+    <div ref={root}>
+      <PageHero kicker="About us · Sponsors" title="Thank you to our sponsors" intro="STEMY is made possible by the individuals, businesses, and foundations whose donations help us spark a passion for STEM among diverse groups of students." />
+      <section className="section"><div className="wrap">
+        <div className="sec-head"><h2 className="h2" data-reveal><em>Organizations</em></h2></div>
+        <ul className="orgs" data-stagger>{SPONSORS_PUBLIC.map((s) => <li key={s}>{s}</li>)}</ul>
+      </div></section>
+      <section className="section section--paper2"><div className="wrap">
+        <h2 className="h2" data-reveal>Individual sponsors</h2>
+        <p data-reveal>With special thanks to everyone who has contributed $200 or more to our mission and programs.</p>
+        <ul className="names" data-reveal>{SPONSORS_PRIVATE.map((s) => <li key={s}>{s}</li>)}</ul>
+      </div></section>
+      <section className="section section--green"><div className="wrap narrow center">
+        <Split as="h2" text="Become a sponsor" className="shout" />
+        <p className="bubble" data-reveal style={{ display: 'inline-block', marginTop: 20 }}>Sponsors are recognized on our website, in the Innovation journal, and in STEMY publications for a year after donating.</p>
+        <div className="btns btns--center" data-reveal><a className="btn btn--paper" href={`mailto:${CONTACT.email}?subject=Sponsoring%20STEMY`}>Contact us</a></div>
+      </div></section>
+    </div>
+  )
+}
+
+function ProgramGroup({ title, text, kind }) {
+  return (
+    <section className="section"><div className="wrap">
+      <div className="sec-head"><h2 className="h2" data-reveal>{title}</h2><p data-reveal>{text}</p></div>
+      <ul className="covers" data-stagger>
+        {PROGRAMS.map((p, i) => p.kind === kind && <li key={p.slug}><ProgramCover p={p} i={i} /></li>)}
+      </ul>
+    </div></section>
+  )
+}
+
+function Programs() {
+  const root = useRef(null)
+  useScrollFx(root)
+  return (
+    <div ref={root}>
+      <PageHero kicker="Programs" title="Explore. Educate. Empower." intro="STEMY’s programs bring STEM education and opportunities to Louisville youth. Workshops teach in the community; departments keep STEMY running." />
+      <ProgramGroup kind="Workshop" title="Workshops" text="Our outreach programs teach students fascinating STEM concepts through engaging, hands-on activities with real-world applications." />
+      <ProgramGroup kind="Department" title="Departments" text="Departments work within STEMY to coordinate fundraising, design, and marketing so every workshop can happen." />
+    </div>
+  )
+}
+
+function ProgramDetail({ slug }) {
+  const root = useRef(null)
+  const idx = PROGRAMS.findIndex((p) => p.slug === slug)
+  const p = PROGRAMS[idx]
+  const next = PROGRAMS[(idx + 1) % PROGRAMS.length]
+  useGSAP(() => {
+    if (!p || !p.timeline) return
+    gsap.matchMedia().add(MOTION_OK, () => {
+      gsap.fromTo('.wt__bar i', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.wt', start: 'top 75%', end: 'bottom 55%', scrub: true } })
+      gsap.from('.wt__stop', { autoAlpha: 0, y: 40, rotation: -4, stagger: 0.15, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.wt', start: 'top 75%', end: 'bottom 55%', scrub: true } })
+    })
+  }, { scope: root, dependencies: [slug] })
+  useScrollFx(root, [slug])
+  if (!p) return <NotFound />
+  return (
+    <div ref={root} style={accentVars(p.color)}>
+      <PageHero kicker={`Issue ${issueNo(idx)} · ${p.kind}`} title={p.name} intro={p.tagline} image={fill(p.images[0], 900, 990)} accent={p.color} />
+      <section className="section"><div className="wrap narrow prose">
+        {p.body.map((para, i) => <p key={i} className={i === 0 ? 'lead' : ''} data-reveal>{para}</p>)}
+        {p.note && <p className="narr" data-reveal>{p.note}</p>}
+      </div></section>
+      {p.timeline && (
+        <section className="section section--paper2"><div className="wrap">
+          <h2 className="h2" data-reveal>Workshops and <em>themes</em></h2>
+          <div className="wt">
+            <div className="wt__bar" aria-hidden="true"><i /></div>
+            <ol className="wt__stops">
+              {p.timeline.map((t) => <li className="wt__stop" key={t.date}><div className="panel"><span className="wt__date">{t.date}</span><strong>{t.theme}</strong><span>{t.place}</span></div></li>)}
+            </ol>
+          </div>
+        </div></section>
+      )}
+      {p.links && (
+        <section className="section section--paper2"><div className="wrap">
+          <h2 className="h2" data-reveal>Past <em>editions</em></h2>
+          <ul className="editions" data-stagger>{p.links.map((l) => <li key={l.label}><a href={l.href} target="_blank" rel="noreferrer">{l.label}<span>Read PDF</span></a></li>)}</ul>
+        </div></section>
+      )}
+      {p.images.length > 1 && (
+        <section className="section"><div className="wrap">
+          <div className="gallery" data-stagger>{p.images.slice(1).map((im) => <figure key={im}><InkPhoto src={fill(im, 900, 640)} alt={`${p.name} workshop`} /></figure>)}</div>
+        </div></section>
+      )}
+      <section className="next">
+        <Link to={`/programs/${next.slug}`} className="wrap next__link" style={accentVars(next.color)}><span>Next issue</span><strong>{next.name} →</strong></Link>
+      </section>
+    </div>
+  )
+}
+
+function Events() {
+  const root = useRef(null)
+  useScrollFx(root)
+  return (
+    <div ref={root}>
+      <PageHero kicker="Events" title="STEMY’s events" intro="Take a look at the events we host every year." />
+      <section className="section"><div className="wrap">
+        <div className="sec-head"><h2 className="h2" data-reveal><em>Fundraisers</em></h2></div>
+        <Link to="/events/sepstember" className="feature" data-reveal>
+          <InkPhoto src={fill(IMAGES.sepstember, 1200, 700)} />
+          <div className="feature__body">
+            <p className="tag">Every September</p>
+            <h3>sepSTEMber</h3>
+            <p>Our annual fundraiser for the new school year’s workshops. Member teams compete to raise awareness and funds.</p>
+            <span className="issue__more">See the fundraiser →</span>
+          </div>
+        </Link>
+      </div></section>
+    </div>
+  )
+}
+
+const STEPS = [
+  { n: '01', title: 'Teams form', text: 'STEMY members split into several teams at the start of September.' },
+  { n: '02', title: 'Spread the word', text: 'Each team reaches out to family, friends, and the community to raise awareness and donations.' },
+  { n: '03', title: 'Fund the year', text: 'Every dollar goes to materials for the new school year’s workshops.' },
+]
+function SepSTEMber() {
+  const root = useRef(null)
+  useScrollFx(root)
+  return (
+    <div ref={root}>
+      <PageHero kicker="Events · Annual fundraiser" title="sepSTEMber" intro="STEMY’s September fundraiser to fund our workshops for the new school year." image={fill(IMAGES.sepstember2, 900, 990)} />
+      <section className="section"><div className="wrap">
+        <div className="sec-head"><h2 className="h2" data-reveal>How it <em>works</em></h2></div>
+        <div className="steps" data-stagger>{STEPS.map((s) => <article key={s.n} className="panel step"><span>{s.n}</span><h3>{s.title}</h3><p>{s.text}</p></article>)}</div>
+      </div></section>
+      <section className="section section--green"><div className="wrap narrow center">
+        <Split as="h2" text="Goals beaten, two years running" className="shout" />
+        <p className="bubble" data-reveal style={{ display: 'inline-block', marginTop: 20 }}>In 2024 and 2025, sepSTEMber had its most successful years yet, beating our goals of $2,024 and $2,025 by hundreds of dollars.</p>
+        <div className="btns btns--center" data-reveal>
+          <a className="btn btn--paper" href={CONTACT.donateUrl} target="_blank" rel="noreferrer">Donate</a>
+          <Link className="btn btn--ink" to="/programs/funding">Meet the Funding team</Link>
+        </div>
+      </div></section>
+    </div>
+  )
+}
+
+const USES = [
+  { slug: 'tech-workshop', text: 'Materials for every session, from circuitry and 3D printing filament to snacks.' },
+  { slug: 'stemechanics', text: 'Balsa wood, tri-folds, and building supplies for hands-on engineering projects.' },
+  { slug: 'math-a-maniacs', text: 'Activity materials that make every math lesson hands-on.' },
+  { slug: 'innovation', text: 'Design software, printing, and publication of each new edition of student research.' },
+  { slug: 'science-kits', text: 'Lab materials such as pipettes, food coloring, and testing vials, plus our own laser-cut pieces.' },
+]
+function Donate() {
+  const root = useRef(null)
+  useScrollFx(root)
+  return (
+    <div ref={root}>
+      <PageHero kicker="Donate" title="Where your donations go" intro="Every donation funds the materials our five programs need to keep teaching STEM across Louisville." />
+      <section className="section"><div className="wrap">
+        <ul className="uses" data-stagger>
+          {USES.map((u) => { const p = PROGRAMS.find((x) => x.slug === u.slug); return (
+            <li key={u.slug} style={accentVars(p.color)}><Link to={`/programs/${p.slug}`}>{p.name} →</Link><p>{u.text}</p></li>) })}
+        </ul>
+      </div></section>
+      <section className="section section--green"><div className="wrap narrow center">
+        <Split as="h2" text="Donate today" className="shout" />
+        <p className="bubble" data-reveal style={{ display: 'inline-block', marginTop: 20 }}>STEMY is a 501(c)(3) nonprofit. Gifts of $200 or more are recognized on our sponsors page for a year.</p>
+        <div className="btns btns--center" data-reveal>
+          <a className="btn btn--paper" href={CONTACT.donateUrl} target="_blank" rel="noreferrer">Donate today</a>
+          <Link className="btn btn--ink" to="/sponsors">Our sponsors</Link>
+        </div>
+      </div></section>
+    </div>
+  )
+}
+
+function Contact() {
+  const root = useRef(null)
+  const [sent, setSent] = useState(false)
+  useScrollFx(root)
+  const onSubmit = (e) => {
+    e.preventDefault()
+    const f = new FormData(e.currentTarget)
+    const body = `${f.get('message')}\n\n${f.get('name')}\n${f.get('email')}`
+    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(f.get('subject') || 'Hello from the website')}&body=${encodeURIComponent(body)}`
+    setSent(true)
+  }
+  return (
+    <div ref={root}>
+      <PageHero kicker="Contact us" title="Let’s talk STEM" intro="Questions about workshops, sponsorship, membership, or science kits? We’d love to hear from you." />
+      <section className="section"><div className="wrap split split--top">
+        <form className="form panel" onSubmit={onSubmit} data-reveal>
+          <label>Name<input name="name" required autoComplete="name" /></label>
+          <label>Email<input name="email" type="email" required autoComplete="email" /></label>
+          <label>Subject<input name="subject" /></label>
+          <label>Message<textarea name="message" rows="6" required /></label>
+          <button className="btn" type="submit">Send message</button>
+          {sent && <p className="form__note" role="status">Your email app should open with your message ready to send.</p>}
+        </form>
+        <aside data-reveal>
+          <p className="tag">Or email us</p>
+          <p><a className="big-link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+          <p style={{ fontWeight: 700 }}>{CONTACT.city}</p>
+          <Socials />
+        </aside>
+      </div></section>
+    </div>
+  )
+}
+
+function NotFound() {
+  const root = useRef(null)
+  useScrollFx(root)
+  return (
+    <div ref={root}>
+      <section className="cover cover--plain notfound" style={{ '--cx': '50%' }}>
+        <SpeedLines className="cover__lines" seed={404} spin />
+        <div className="wrap narrow center" style={{ position: 'relative' }}>
+          <Split text="Whoops!?" className="shout" />
+          <p className="narr" style={{ display: 'inline-block', margin: '10px 0 0' }}>That page may have moved. Fellows are now on our Members page.</p>
+          <div className="btns btns--center"><Link className="btn" to="/">Back home</Link><Link className="btn btn--paper" to="/members">Members</Link></div>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+/* ---------------- app ---------------- */
+function Page() {
+  const { pathname } = useLocation()
+  const redirects = { '/fellows': '/members#join', '/fellows-team': '/members', '/about-us': '/about', '/contact-us': '/contact', '/sepstember': '/events/sepstember' }
+  if (redirects[pathname]) { location.hash = redirects[pathname]; return null }
+  if (pathname === '/') return <Home />
+  if (pathname === '/about') return <About />
+  if (pathname === '/sponsors') return <Sponsors />
+  if (pathname === '/programs') return <Programs />
+  if (pathname.startsWith('/programs/')) return <ProgramDetail key={pathname} slug={pathname.split('/')[2]} />
+  if (pathname === '/members') return <Members />
+  if (pathname === '/events') return <Events />
+  if (pathname === '/events/sepstember') return <SepSTEMber />
+  if (pathname === '/donate') return <Donate />
+  if (pathname === '/contact') return <Contact />
+  return <NotFound />
+}
+
+// Scroll handling plus a green ink flood that drains away on every page change.
+function RouteEffects() {
+  const { pathname, hash } = useLocation()
+  const first = useRef(true)
+  useEffect(() => {
+    if (hash) {
+      const el = document.querySelector(hash)
+      if (el) { setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 120) }
+    } else window.scrollTo(0, 0)
+  }, [pathname, hash])
+  useEffect(() => {
+    if (first.current) { first.current = false } else if (!REDUCED()) {
+      gsap.fromTo('.wipe', { clipPath: 'circle(150% at 50% 50%)' }, { clipPath: 'circle(0% at 50% 50%)', duration: 0.7, ease: 'power3.inOut' })
+    }
+    const t = setTimeout(() => ScrollTrigger.refresh(), 500)
+    return () => clearTimeout(t)
+  }, [pathname])
+  return null
+}
+
+function PageKeyed() {
+  const { pathname } = useLocation()
+  return <React.Fragment key={pathname}><Page /></React.Fragment>
+}
+function App() {
+  return (
+    <Router>
+      <a className="skip" href="#main">Skip to content</a>
+      <InkDefs />
+      <RouteEffects />
+      <Nav />
+      <main id="main"><PageKeyed /></main>
+      <Footer />
+      <div className="wipe" aria-hidden="true" />
+    </Router>
+  )
+}
+
+window.addEventListener('load', () => ScrollTrigger.refresh())
+ReactDOM.createRoot(document.getElementById('root')).render(<App />)
+document.getElementById('boot').remove()
+  </script>
+  <script>
+    // If something breaks, show it instead of a blank page.
+    window.addEventListener('error', function (e) {
+      var b = document.getElementById('boot');
+      if (b) b.textContent = 'Something went wrong: ' + (e.message || 'unknown error');
+    });
+    // If the CDNs can't be reached, say so instead of showing a blank page.
+    setTimeout(function () {
+      var b = document.getElementById('boot');
+      if (b) b.textContent = 'Could not load. Check your internet connection and reopen this file.';
+    }, 15000);
+  </script>
+</body>
+</html>
