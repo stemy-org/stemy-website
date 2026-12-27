@@ -670,7 +670,7 @@ function InkPhoto({ src, alt = '', duo, className = '', parallax, ...rest }) {
 function Split({ text, as: Tag = 'h1', className = '' }) {
   return (
     <Tag className={className} data-split aria-label={text}>
-      {text.split(' ').map((word, i) => <span className="w" aria-hidden="true" key={i}><span>{word}</span>{' '}</span>)}
+      {text.split(' ').map((word, i) => <React.Fragment key={i}>{i > 0 && ' '}<span className="w" aria-hidden="true"><span>{word}</span></span></React.Fragment>)}
     </Tag>
   )
 }
