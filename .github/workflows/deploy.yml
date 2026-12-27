@@ -25,8 +25,8 @@ jobs:
           node-version: 20
       - run: npm install
       - run: npm run build
-      # GitHub Pages has no rewrites: serve the app for every unknown path so /members etc. work.
-      - run: cp dist/index.html dist/404.html
+      # GitHub Pages has no rewrites: give every page (/members etc.) its own file, plus 404.html.
+      - run: node scripts/make-pages.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
