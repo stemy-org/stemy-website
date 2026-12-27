@@ -379,7 +379,7 @@ main { overflow-x: clip; }
   .film__stat span { font-size: 10.5px; letter-spacing: .1em; }
   .film__s5 svg { transform: translateX(24%) scale(.75); overflow: visible; }
   .film__cta { left: 24px; top: 24px; transform: none; width: 44%; text-align: left; }
-  .film__cta h1 { font-size: 32px; }
+  .film__cta h1 { font-size: 32px; line-height: 1.05; -webkit-text-stroke-width: 2.5px; text-shadow: 3px 3px 0 var(--ink); }
   .film__cta .btns { justify-content: flex-start; gap: 10px; }
   .film__cta .btn { font-size: 13px; padding: 11px 14px; }
 }
