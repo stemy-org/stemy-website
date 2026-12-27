@@ -320,7 +320,7 @@ export default function InkFilm() {
       {/* 5. the school */}
       <div className="film__scene film__s5">
         <svg viewBox={view(5)} preserveAspectRatio={par} aria-hidden="true">
-          <rect x="-400" y="-1400" width="2400" height="3600" fill="url(#dotsS)" opacity=".2" />
+          <rect x="-1600" y="-1400" width="4800" height="3600" fill="url(#dotsS)" opacity=".2" />
           <g transform="translate(120 172) scale(.85)">
             <g className="f-school" filter="url(#ink)">
               <rect x="420" y="430" width="760" height="330" fill="#64b743" />
