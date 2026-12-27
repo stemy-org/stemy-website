@@ -338,6 +338,52 @@ a:hover .ink-photo::after, .ink-photo:hover::after, a:hover .ink-photo::before, 
 
 .notfound { text-align: center; }
 
+/* ---------- phones & touch ---------- */
+html { scroll-padding-top: calc(var(--nav) + 20px); }
+main { overflow-x: clip; }
+.film--tall svg { overflow: visible; }
+.uses { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+@media (max-width: 1080px) {
+  #site-nav { visibility: hidden; padding: 20px 24px 40px; overscroll-behavior: contain; transition: clip-path .6s cubic-bezier(.7,0,.2,1), visibility 0s .6s; background: repeating-linear-gradient(45deg, rgba(17,17,17,.08) 0 1.5px, transparent 1.5px 8px), var(--green); }
+  #site-nav::before { content: none; }
+  .is-open #site-nav { visibility: visible; transition: clip-path .6s cubic-bezier(.7,0,.2,1), visibility 0s; }
+  .nav__sub { visibility: inherit; gap: 8px; }
+  .nav__sub a { font-size: 15px; padding: 10px 12px; }
+}
+@media (max-width: 800px) {
+  .footer__big { padding-top: 48px; }
+  .footer__links li { margin: 0; }
+  .footer__links a { display: block; padding: 9px 0; }
+  .socials a { padding: 14px; }
+}
+@media (max-width: 700px) {
+  .shout { -webkit-text-stroke-width: 2.5px; text-shadow: 4px 4px 0 var(--ink); }
+  .film__stats { left: 12px; right: 16px; top: 62px; transform: none; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .film__stat, .film__stat:nth-child(2), .film__stat:nth-child(3) { padding: 9px 4px 10px; text-align: center; box-shadow: 4px 4px 0 var(--ink); }
+  .film__stat strong { font-size: clamp(16px, 5.3vw, 34px); -webkit-text-stroke-width: 1.5px; margin-bottom: 5px; }
+  .film__stat span { display: block; font-size: 10.5px; line-height: 1.25; letter-spacing: .03em; }
+  .film__cta { top: 62px; width: 92%; }
+  .film__cta h1 { font-size: clamp(28px, 9vw, 60px); }
+}
+@media (max-width: 460px) {
+  .wt__bar { display: none; }
+  .wt__stop { padding-top: 40px; }
+}
+/* phones held sideways: little height, so the call to action sits beside the school */
+@media (max-height: 480px) and (orientation: landscape) {
+  .film__title { display: none; }
+  .film__cap { bottom: 14px; padding: 8px 14px; font-size: 14px; }
+  .film__stats { left: 24px; right: auto; top: 50%; transform: translateY(-50%); grid-template-columns: 1fr; gap: 8px; }
+  .film__stat { padding: 5px 12px 7px; }
+  .film__stat strong { font-size: 26px; }
+  .film__stat span { font-size: 10.5px; letter-spacing: .1em; }
+  .film__s5 svg { transform: translateX(24%) scale(.75); overflow: visible; }
+  .film__cta { left: 24px; top: 24px; transform: none; width: 44%; text-align: left; }
+  .film__cta h1 { font-size: 32px; }
+  .film__cta .btns { justify-content: flex-start; gap: 10px; }
+  .film__cta .btn { font-size: 13px; padding: 11px 14px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
