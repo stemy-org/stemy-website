@@ -27,6 +27,11 @@ const TUBES = [
   { x: 1040, color: '#f5c518', label: 'EMPOWER' },
 ]
 
+// Tall screens zoom each drawing in on its subject instead of shrinking the whole wide panel.
+const PHONE_VIEWS = {
+  1: '400 -80 800 900', 2: '340 0 920 900', 3: '350 0 900 900', 4: '580 -60 800 900', 5: '340 -88 920 900',
+}
+
 function Eye({ x, flip }) {
   return (
     <g transform={`translate(${x} 450)${flip ? ' scale(-1 1)' : ''}`}>
@@ -60,8 +65,10 @@ export default function InkFilm() {
     window.addEventListener('resize', f)
     return () => window.removeEventListener('resize', f)
   }, [])
-  // Wide screens crop to fill; tall phones show the whole drawing.
+  // Wide screens crop to fill; tall phones frame the subject.
   const par = portrait ? 'xMidYMid meet' : 'xMidYMid slice'
+  const view = (n) => (portrait ? PHONE_VIEWS[n] : '0 0 1600 900')
+  const floodX = portrait ? '50%' : '61%'
 
   const art = useMemo(() => {
     const r = seeded(11)
@@ -125,7 +132,7 @@ export default function InkFilm() {
       defaults: { ease: 'power2.inOut' },
       paused: reduce,
       scrollTrigger: reduce ? undefined : {
-        trigger: root.current, start: 'top top+=76', end: '+=1000%', pin: true, scrub: 1,
+        trigger: root.current, start: 'top top+=76', end: portrait ? '+=650%' : '+=1000%', pin: true, scrub: 1,
         onUpdate: (self) => hud(self.progress * self.animation.duration(), self.progress),
       },
     })
@@ -165,8 +172,8 @@ export default function InkFilm() {
     })
     // 5. The flask overflows; pull back out of the green to reveal the school.
     tl.to('.f-flaskliquid', { attr: { transform: 'translate(0 -40)' }, duration: 0.3, ease: 'power2.in' }, 8.15)
-      .set('.film__flood', { autoAlpha: 1, clipPath: 'circle(0% at 61% 62%)' }, 8.2)
-      .to('.film__flood', { clipPath: 'circle(150% at 61% 62%)', duration: 0.5, ease: 'power3.in' }, 8.2)
+      .set('.film__flood', { autoAlpha: 1, clipPath: `circle(0% at ${floodX} 62%)` }, 8.2)
+      .to('.film__flood', { clipPath: `circle(150% at ${floodX} 62%)`, duration: 0.5, ease: 'power3.in' }, 8.2)
       .set('.film__s4', { autoAlpha: 0 }, 8.7)
       .set('.film__s5', { autoAlpha: 1 }, 8.7)
       .to('.film__flood', { autoAlpha: 0, duration: 0.2 }, 8.75)
@@ -188,11 +195,11 @@ export default function InkFilm() {
   }
 
   return (
-    <section className="film" ref={root} aria-label="STEMY, told in five panels">
+    <section className={portrait ? 'film film--tall' : 'film'} ref={root} aria-label="STEMY, told in five panels">
       {/* 1. press start */}
       <div className="film__scene film__s1">
-        <svg viewBox="0 0 1600 900" preserveAspectRatio={par} aria-hidden="true">
-          <rect width="1600" height="900" fill="url(#dotsS)" opacity=".16" />
+        <svg viewBox={view(1)} preserveAspectRatio={par} aria-hidden="true">
+          <rect x="-400" y="-1400" width="2400" height="3600" fill="url(#dotsS)" opacity=".16" />
           <g className="f-speed" opacity="0">{art.speed.map((d, i) => <path key={i} d={d} fill="#111" />)}</g>
           <g className="clickable" onClick={jumpAhead}>
             <ellipse cx="800" cy="700" rx="320" ry="70" fill="url(#dots)" opacity=".55" />
@@ -226,10 +233,10 @@ export default function InkFilm() {
 
       {/* 2. the eyes */}
       <div className="film__scene film__s2">
-        <svg viewBox="0 0 1600 900" preserveAspectRatio={par} aria-hidden="true">
+        <svg viewBox={view(2)} preserveAspectRatio={par} aria-hidden="true">
           <g className="f-eyezoom">
-            <rect x="-400" y="-400" width="2400" height="1700" fill="#64b743" />
-            <rect x="-400" y="-400" width="2400" height="1700" fill="url(#hatch)" opacity=".16" />
+            <rect x="-400" y="-1200" width="2400" height="3300" fill="#64b743" />
+            <rect x="-400" y="-1200" width="2400" height="3300" fill="url(#hatch)" opacity=".16" />
             <clipPath id="filmSlit"><rect className="f-slit" x="230" y="450" width="1140" height="0" /></clipPath>
             <g clipPath="url(#filmSlit)">
               <rect x="230" y="200" width="1140" height="500" fill="#f3efe4" />
@@ -244,9 +251,11 @@ export default function InkFilm() {
 
       {/* 3. three tubes */}
       <div className="film__scene film__s3">
-        <svg viewBox="0 0 1600 900" preserveAspectRatio={par} aria-hidden="true">
-          <g className="f-streaks" filter="url(#rough)">
-            {art.streaks.map((s, i) => <line key={i} x1={s.x} y1={s.y} x2={s.x2} y2={s.y2} stroke="#fff" strokeWidth={s.w} opacity={s.o} strokeLinecap="round" />)}
+        <svg viewBox={view(3)} preserveAspectRatio={par} aria-hidden="true">
+          <g transform={portrait ? 'translate(0 -500) scale(1 1.7)' : undefined}>
+            <g className="f-streaks" filter="url(#rough)">
+              {art.streaks.map((s, i) => <line key={i} x1={s.x} y1={s.y} x2={s.x2} y2={s.y2} stroke="#fff" strokeWidth={s.w} opacity={s.o} strokeLinecap="round" />)}
+            </g>
           </g>
           <g className="f-tubes">
             {TUBES.map((t) => (
@@ -277,7 +286,7 @@ export default function InkFilm() {
 
       {/* 4. the pour */}
       <div className="film__scene film__s4">
-        <svg viewBox="0 0 1600 900" preserveAspectRatio={par} aria-hidden="true">
+        <svg viewBox={view(4)} preserveAspectRatio={par} aria-hidden="true">
           <circle cx="980" cy="540" r="520" fill="url(#dots)" opacity=".18" />
           <ellipse cx="980" cy="785" rx="300" ry="34" fill="url(#hatch)" opacity=".6" />
           <g clipPath="url(#flaskClip)">
@@ -310,8 +319,8 @@ export default function InkFilm() {
 
       {/* 5. the school */}
       <div className="film__scene film__s5">
-        <svg viewBox="0 0 1600 900" preserveAspectRatio={par} aria-hidden="true">
-          <rect width="1600" height="900" fill="url(#dotsS)" opacity=".2" />
+        <svg viewBox={view(5)} preserveAspectRatio={par} aria-hidden="true">
+          <rect x="-400" y="-1400" width="2400" height="3600" fill="url(#dotsS)" opacity=".2" />
           <g transform="translate(120 172) scale(.85)">
             <g className="f-school" filter="url(#ink)">
               <rect x="420" y="430" width="760" height="330" fill="#64b743" />

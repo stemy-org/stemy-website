@@ -41,7 +41,7 @@ export default function Nav() {
           <span className="sr">Menu</span>
         </button>
         <nav id="site-nav" aria-label="Site">
-          <ul className="nav__list">
+          <ul className="nav__list" onClick={(e) => { if (e.target.closest('a')) setOpen(false) }}>
             {NAV.map((item) => (
               <li key={item.to} className={`nav__item ${isActive(item) ? 'is-active' : ''}`}>
                 <NavLink to={item.to} end={item.to === '/'}>{item.label}</NavLink>
